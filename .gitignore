@@ -1,0 +1,43 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local research outputs (root only for package directory names)
+/private/
+/data/
+/artifacts/
+/runs/
+/exports/
+/models/
+/cache/
+*.db
+*.sqlite*
+*.parquet
+*.csv
+*.joblib
+*.pkl
+*.npy
+*.npz
+
+# Editor and OS settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
