@@ -1,0 +1,82 @@
+name: Horizon Five quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Python 3.13 / ${{ matrix.install }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        install: [editable, wheel]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the development environment
+        if: matrix.install == 'editable'
+        run: python -m pip install -e ".[dev]"
+
+      - name: Lint and check formatting
+        if: matrix.install == 'editable'
+        run: |
+          python -m ruff check src tests
+          python -m ruff format --check src tests
+
+      - name: Build and install the wheel with runtime dependencies
+        if: matrix.install == 'wheel'
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
+          python -m pip install "$RUNNER_TEMP"/wheels/horizon_five-*.whl
+
+      - name: Verify installed package outside the checkout
+        if: matrix.install == 'wheel'
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -I - <<'PY'
+          from importlib.metadata import version
+          from pathlib import Path
+          from sysconfig import get_path
+
+          import horizon_five
+          from quantlens.indicators.engine import calculate_indicators
+
+          location = Path(horizon_five.__file__).resolve()
+          if not location.is_relative_to(Path(get_path("purelib")).resolve()):
+              raise SystemExit(f"Unexpected import location: {location}")
+          print("Horizon Five", version("horizon-five"), location)
+          print("QuantLens", version("quantlens"), calculate_indicators.__name__)
+          PY
+
+      - name: Install the minimum supported pytest for wheel tests
+        if: matrix.install == 'wheel'
+        run: python -m pip install "pytest==8.3.3"
+
+      - name: Verify dependency consistency
+        run: python -m pip check
+
+      - name: Run tests and report branch coverage
+        if: matrix.install == 'editable'
+        run: |
+          python -m coverage run -m pytest -q
+          python -m coverage report -m
+
+      - name: Run tests against the installed wheel
+        if: matrix.install == 'wheel'
+        run: python -I -m pytest -q
