@@ -9,6 +9,8 @@ description = "Probabilistic five-session equity direction research"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "numpy>=2.1.0",
+    "pandas>=2.2.3",
     "quantlens @ https://github.com/arshdeep189/technical-analysis-screener/releases/download/v1.1.0/quantlens-1.1.0-py3-none-any.whl#sha256=eec01f27d36dda0dd14fae47d09212529d2d1365d8748d8cfbf810a10f89c5a5",
 ]
 
