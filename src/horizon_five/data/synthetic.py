@@ -8,6 +8,17 @@ import pandas as pd
 from horizon_five.data.regimes import SIDEWAYS, Regime, daily_parameters
 
 
+def _check_length(sessions: int) -> None:
+    if type(sessions) is not int or sessions < 1:
+        raise ValueError("sessions must be a positive integer")
+
+
+def synthetic_sessions(sessions: int) -> pd.DatetimeIndex:
+    """Return the synthetic weekday schedule independently of any observed bars."""
+    _check_length(sessions)
+    return pd.bdate_range("2020-01-01", periods=sessions, name="date")
+
+
 def generate_ohlcv(
     sessions: int,
     *,
@@ -31,8 +42,7 @@ def _validated_parameters(
     sessions: int, seed: int, regime: Regime, switches: Mapping[int, Regime] | None
 ) -> tuple[np.ndarray, np.ndarray]:
     """Share the input checks and regime schedule across both simulators."""
-    if type(sessions) is not int or sessions < 1:
-        raise ValueError("sessions must be a positive integer")
+    _check_length(sessions)
     if type(seed) is not int or seed < 0:
         raise ValueError("seed must be a non-negative integer")
 
@@ -63,7 +73,7 @@ def _bars_from_shocks(
         raise ValueError("price outside numerical range; check regime and horizon") from exc
 
     volume = np.rint(100_000 * np.exp(0.4 * activity)).astype(np.int64)
-    dates = pd.bdate_range("2020-01-01", periods=sessions, name="date")
+    dates = synthetic_sessions(sessions)
     bars = pd.DataFrame(
         {"open": opening, "high": high, "low": low, "close": close, "volume": volume},
         index=dates,

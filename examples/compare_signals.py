@@ -12,18 +12,23 @@ from horizon_five.data.controls import (
     high_volume_counts,
     reference_probability,
 )
+from horizon_five.data.market import DEFAULT_UNIVERSE
+from horizon_five.data.synthetic import synthetic_sessions
+from horizon_five.data.validation import validate_panel
 
 
 def compare(sessions: int, seed: int, effect: float, runs: int = 1) -> pd.DataFrame:
     """Pool success counts across seeds, keeping each simulated history separate."""
     if sessions < 2 * HORIZON or runs < 1:
         raise ValueError("need at least 10 sessions per run and at least one run")
+    calendar = synthetic_sessions(sessions)
     sizes = {"null": 0.0, "planted": effect, "reversed": -effect}
     n = np.zeros(HORIZON + 1, dtype=np.int64)
     hits = {name: np.zeros_like(n) for name in sizes}
     for run_seed in range(seed, seed + runs):
         for label, size in sizes.items():
             market = generate_control_market(sessions, seed=run_seed, effect=size)
+            validate_panel(market.bars, sessions=calendar, symbols=tuple(DEFAULT_UNIVERSE))
             close = market.bars["close"].unstack("symbol").sort_index()
             # All three controls have exactly the same volume. Drop the four
             # warm-up dates and five unavailable outcomes BEFORE binarizing.
