@@ -21,15 +21,30 @@ def generate_ohlcv(
     Dates are weekday labels, not exchange sessions. Keep the input schedule
     in the experiment configuration, outside the observable feature columns.
     """
+    drift, volatility = _validated_parameters(sessions, seed, regime, switches)
+    rng = np.random.Generator(np.random.PCG64(seed))
+    shocks = rng.standard_normal((sessions, 5))
+    return _bars_from_shocks(drift, volatility, shocks, seed)
+
+
+def _validated_parameters(
+    sessions: int, seed: int, regime: Regime, switches: Mapping[int, Regime] | None
+) -> tuple[np.ndarray, np.ndarray]:
+    """Share the input checks and regime schedule across both simulators."""
     if type(sessions) is not int or sessions < 1:
         raise ValueError("sessions must be a positive integer")
     if type(seed) is not int or seed < 0:
         raise ValueError("seed must be a non-negative integer")
 
-    drift, volatility = daily_parameters(sessions, regime, switches)
-    rng = np.random.Generator(np.random.PCG64(seed))
-    # Use the same five draws per session, even when regimes change.
-    gap, intraday, upper, lower, activity = rng.standard_normal((sessions, 5)).T
+    return daily_parameters(sessions, regime, switches)
+
+
+def _bars_from_shocks(
+    drift: np.ndarray, volatility: np.ndarray, shocks: np.ndarray, seed: int
+) -> pd.DataFrame:
+    """Create OHLCV from one row of five standardized shocks per session."""
+    sessions = len(drift)
+    gap, intraday, upper, lower, activity = shocks.T
 
     try:
         with np.errstate(over="raise", under="raise", invalid="raise"):
