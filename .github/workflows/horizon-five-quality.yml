@@ -29,6 +29,10 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
+      - name: Check private data paths in the Git index
+        if: matrix.install == 'editable'
+        run: python examples/check_data_boundary.py
+
       - name: Install the development environment
         if: matrix.install == 'editable'
         run: python -m pip install -e ".[dev]"

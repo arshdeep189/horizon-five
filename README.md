@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 3 · Synthetic experiments.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 4 · Private data acquisition planning.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -40,5 +40,7 @@ python -m coverage report -m
 - [Calendar alignment and data corruption](docs/data-quality.md)
 
 ## Data boundaries
+
+Read the [provider terms register and pilot plan](docs/data-access.md). In a Git checkout, run `python examples/check_data_boundary.py` before introducing local data and again after staging changes. This checks paths only. Review staged content locally before every push.
 
 The public examples use fictional securities and independently generated synthetic data. Real market data, credentials, fitted private models and prediction exports stay local. The synthetic experiment tests the research method. It gives no evidence of an NSE trading edge. This project will neither recommend trades nor place orders.
