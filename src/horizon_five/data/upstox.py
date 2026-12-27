@@ -165,8 +165,8 @@ def _quote_bytes(query: str, token: str) -> bytes:
         raise PilotError("Network or TLS failure. Check the connection and try later.") from None
 
 
-def check_quote_access(pilot: Pilot, *, token: str) -> None:
-    """Issue one authenticated GET and verify four instrument keys without returning prices."""
+def validate_token(token: str) -> None:
+    """Reject invalid header input without echoing the supplied credential."""
     if (
         not token
         or not isinstance(token, str)
@@ -175,6 +175,11 @@ def check_quote_access(pilot: Pilot, *, token: str) -> None:
         or " " in token
     ):
         raise PilotError("Enter the raw Analytics Token without spaces or a Bearer prefix.")
+
+
+def check_quote_access(pilot: Pilot, *, token: str) -> None:
+    """Issue one authenticated GET and verify four instrument keys without returning prices."""
+    validate_token(token)
     query = urlencode({"instrument_key": ",".join(pilot.keys)}, quote_via=quote)
     raw = _quote_bytes(query, token)
     try:
