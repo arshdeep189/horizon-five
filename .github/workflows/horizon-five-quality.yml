@@ -87,6 +87,9 @@ jobs:
       - name: Check the frozen candidate policy on fictional inputs
         run: python examples/check_readiness.py
 
+      - name: Verify synthetic targets, maturity and purging
+        run: python examples/check_targets.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |

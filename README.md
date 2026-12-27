@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 6C · Research universe and data readiness.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 7 · Five-session targets.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -44,7 +44,11 @@ Run `python examples/check_adjustments.py` offline. A fictional split and bonus 
 
 ## Check research eligibility
 
-Run `python examples/check_readiness.py` offline to test the 60-session liquidity rule, a missing bar and an identifier change on fictional stocks. The [frozen plan and pilot quality report](docs/readiness.md) distinguish 12 candidates, three pilot symbols and zero real admissions. The January pilot remains on hold. The next research step is five-session target construction on synthetic data.
+Run `python examples/check_readiness.py` offline to test the 60-session liquidity rule, a missing bar and an identifier change on fictional stocks. The [frozen plan and pilot quality report](docs/readiness.md) distinguish 12 candidates, three pilot symbols and zero real admissions. The January pilot remains on hold.
+
+## Build five-session outcomes
+
+Run `python examples/check_targets.py` offline. The exercise scores 48 of 63 fictional forecasts at month-end, preserves 15 pending rows and tests a missing fifth close. A separate cutoff check removes overlapping labels across stocks. See [target definition, maturity and audit reasons](docs/targets.md).
 
 ## Verify the pipeline
 
