@@ -81,6 +81,9 @@ jobs:
       - name: Check share-unit examples offline
         run: python examples/check_actions.py
 
+      - name: Check the 2023 session clock and synthetic adjustments
+        run: python examples/check_adjustments.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |

@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 6A · Corporate action checks.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 6B · Trading sessions and share adjustments.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -37,6 +37,10 @@ Run `python examples/check_sync.py` offline. A synthetic archive grows from 20 t
 ## Check corporate actions
 
 Run `python examples/check_actions.py` offline to compare a split, a bonus and a cash dividend. The optional [private January evidence check](docs/corporate-actions.md) compares the TCS event with an NSE circular. It leaves every candle unchanged. Real-data training remains on hold.
+
+## Reconstruct comparable prices
+
+Run `python examples/check_adjustments.py` offline. A fictional split and bonus turn an apparent 66% loss into a 2% gain. The exercise also removes the fifth close to check that the next price cannot replace it. The [2023 pilot calendar and adjustment rules](docs/adjustments.md) explain the boundaries of this experiment.
 
 ## Verify the pipeline
 
