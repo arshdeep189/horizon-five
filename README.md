@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 5 · Dataset versioning and offline replay.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 6A · Corporate action checks.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -33,6 +33,10 @@ Run `python examples/check_snapshots.py` to reconstruct three synthetic snapshot
 Run `python examples/check_sync.py` offline. A synthetic archive grows from 20 to 25 sessions. A short refresh catches a recent stock correction and misses an older index revision. A full read finds the older change. The exercise moves the archive and replays all three snapshots.
 
 [Refresh options, integrity checks and limitations](docs/sync.md)
+
+## Check corporate actions
+
+Run `python examples/check_actions.py` offline to compare a split, a bonus and a cash dividend. The optional [private January evidence check](docs/corporate-actions.md) compares the TCS event with an NSE circular. It leaves every candle unchanged. Real-data training remains on hold.
 
 ## Verify the pipeline
 
