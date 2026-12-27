@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 4 · Private data acquisition planning.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 4 · Private acquisition pilot.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -38,6 +38,10 @@ python -m coverage report -m
 - [Decision log](docs/decisions.md)
 - [Market and sector correlations](docs/synthetic-market.md)
 - [Calendar alignment and data corruption](docs/data-quality.md)
+
+## Private acquisition pilot
+
+The [January 2023 check](docs/acquisition-pilot.md) validates TCS, ICICIBANK and RELIANCE against an independent session schedule, keeps Nifty 50 separate and checks that two TCS date partitions reproduce the monthly response. The live command is optional and local. It saves no candles or credentials. Price adjustments and volume units remain unverified.
 
 ## Data boundaries
 
