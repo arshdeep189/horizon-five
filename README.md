@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 4 · Private acquisition pilot.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 5 · Dataset versioning and offline replay.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -21,6 +21,12 @@ The model sees one feature, the number of high-volume days among the last five. 
 ![Synthetic out-of-sample log loss differences over seeds 42–51](docs/figures/Horizon-Five-First-Model.png)
 
 [Experiment design, reproduction and limitations](docs/first-model.md) · [Signal construction](docs/planted-signal.md)
+
+## Replay a data correction
+
+Run `python examples/check_snapshots.py` to reconstruct three synthetic snapshots from a temporary SQLite and Parquet archive. First a stock close changes, then the benchmark changes. The second correction reverses relative performance even though the stock return stays positive.
+
+[Dataset identities](docs/catalog.md) · [Immutable files](docs/parquet.md) · [Snapshot design and replay](docs/snapshots.md)
 
 ## Verify the pipeline
 

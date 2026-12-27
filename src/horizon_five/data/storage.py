@@ -4,8 +4,8 @@ import json
 import os
 import re
 import sqlite3
-from collections.abc import Sequence
-from contextlib import closing
+from collections.abc import Iterator, Sequence
+from contextlib import closing, contextmanager
 from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
@@ -36,10 +36,14 @@ def _encode(bars: pd.DataFrame) -> bytes:
     # Construct only the declared fields. Never serialize arbitrary DataFrame attributes.
     columns = [bars.index.get_level_values(name) for name in ("date", "symbol")]
     columns.extend(bars[name] for name in OHLCV)
+    return _encode_table(columns, _SCHEMA)
+
+
+def _encode_table(columns: Sequence, schema: pa.Schema) -> bytes:
     arrays = [
-        pa.array(values, type=f.type, safe=True) for f, values in zip(_SCHEMA, columns, strict=True)
+        pa.array(values, type=f.type, safe=True) for f, values in zip(schema, columns, strict=True)
     ]
-    table = pa.Table.from_arrays(arrays, schema=_SCHEMA)
+    table = pa.Table.from_arrays(arrays, schema=schema)
     sink = pa.BufferOutputStream()
     pq.write_table(table, sink, compression="zstd")
     return sink.getvalue().to_pybytes()
@@ -91,6 +95,23 @@ def save_panel(
     observed_at: datetime,
 ) -> Receipt:
     """Save a whole equity panel under an existing, trusted local directory."""
+    with _panel_transaction(
+        root, bars, spec=spec, sessions=sessions, symbols=symbols, observed_at=observed_at
+    ) as (_, receipt, _):
+        return receipt
+
+
+@contextmanager
+def _panel_transaction(
+    root: Path,
+    bars: pd.DataFrame,
+    *,
+    spec: PanelSpec,
+    sessions: pd.DatetimeIndex,
+    symbols: Sequence[str],
+    observed_at: datetime,
+) -> Iterator[tuple[sqlite3.Connection, Receipt, str]]:
+    """Allow a snapshot to register its other objects in this same transaction."""
     with _registration(
         root / "catalog.sqlite",
         bars,
@@ -115,18 +136,24 @@ def save_panel(
             "SELECT file_sha256 FROM panel_files WHERE version_id = ?", (key,)
         ).fetchone()
         if existing:
-            _decode(_verified_bytes(path, existing[0]), header, key)
+            checksum = existing[0]
+            _decode(_verified_bytes(path, checksum), header, key)
         else:
             data = _encode(bars)
             _decode(data, header, key)  # Reject any lossy type conversion before publication.
             checksum = sha256(data).hexdigest()
             db.execute("INSERT INTO panel_files VALUES (?, ?)", (key, checksum))
             _publish(path, data, checksum)
-        return receipt
+        yield db, receipt, checksum
 
 
 def load_panel(
-    root: Path, version_id: str, *, sessions: pd.DatetimeIndex, symbols: Sequence[str]
+    root: Path,
+    version_id: str,
+    *,
+    sessions: pd.DatetimeIndex,
+    symbols: Sequence[str],
+    expected_checksum: str | None = None,
 ) -> pd.DataFrame:
     """Open a registered object by its full ID and check it against the supplied schedule."""
     if not re.fullmatch("[0-9a-f]{64}", version_id):
@@ -143,6 +170,8 @@ def load_panel(
     if row is None:
         raise StorageError("No file registered for this version")
     header, checksum = row
+    if expected_checksum is not None and checksum != expected_checksum:
+        raise StorageError("Equity checksum disagrees with the snapshot")
     data = _verified_bytes(root / f"{version_id}.parquet", checksum)
     bars = _decode(data, header, version_id)
     validate_panel(bars, sessions=sessions, symbols=symbols)
