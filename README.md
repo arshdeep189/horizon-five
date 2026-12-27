@@ -1,16 +1,44 @@
 # Horizon Five
 
-Can yesterday’s price, volume and market information improve forecasts of the probability of a positive five-session price return for selected NSE equities?
+Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Status** · Research design. No trained models or performance results yet.
+**Phase 3 · Synthetic experiments.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
-The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark. A negative or inconclusive result is a valid outcome.
+The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
+
+## Run the experiment
+
+Use Python 3.13 in a fresh virtual environment. Installation downloads the pinned QuantLens 1.1.0 wheel from its GitHub release. After installation the synthetic experiments run offline without credentials.
+
+```sh
+python -m pip install -e ".[dev]"
+python examples/first_model.py
+python examples/first_model.py --seed 42 --runs 10
+```
+
+The model sees one feature, the number of high-volume days among the last five. In a simulation where volume affects later prices, the model improves on the baseline. Reuse those exact probabilities on a matched simulation with the relationship reversed and the same model loses to the baseline in all ten runs.
+
+![Synthetic out-of-sample log loss differences over seeds 42–51](docs/figures/Horizon-Five-First-Model.png)
+
+[Experiment design, reproduction and limitations](docs/first-model.md) · [Signal construction](docs/planted-signal.md)
+
+## Verify the pipeline
+
+```sh
+python examples/check_data_quality.py
+python -m ruff check src tests examples
+python -m ruff format --check src tests examples
+python -m coverage run -m pytest -q
+python -m coverage report -m
+```
 
 ## Research notes
 
 - [Forecast definition and evaluation protocol](docs/research-protocol.md)
 - [Decision log](docs/decisions.md)
+- [Market and sector correlations](docs/synthetic-market.md)
+- [Calendar alignment and data corruption](docs/data-quality.md)
 
 ## Data boundaries
 
-The planned public demonstration uses fictional securities and independently generated synthetic data. Real market data, credentials, fitted private models and prediction exports stay local. This project will produce research forecasts. It will neither recommend trades nor place orders.
+The public examples use fictional securities and independently generated synthetic data. Real market data, credentials, fitted private models and prediction exports stay local. The synthetic experiment tests the research method. It gives no evidence of an NSE trading edge. This project will neither recommend trades nor place orders.
