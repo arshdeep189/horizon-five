@@ -3,8 +3,8 @@
 import json
 import re
 import sqlite3
-from collections.abc import Sequence
-from contextlib import closing
+from collections.abc import Iterator, Sequence
+from contextlib import closing, contextmanager
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
 from hashlib import sha256
@@ -157,6 +157,32 @@ def save_snapshot(
     parent_id: str | None = None,
 ) -> str:
     """Commit one aligned snapshot. Identical refreshes reuse the current parent."""
+    with _snapshot_transaction(
+        root,
+        equities,
+        benchmark,
+        spec=spec,
+        sessions=sessions,
+        symbols=symbols,
+        observed_at=observed_at,
+        parent_id=parent_id,
+    ) as (_, key, _):
+        return key
+
+
+@contextmanager
+def _snapshot_transaction(
+    root: Path,
+    equities: pd.DataFrame,
+    benchmark: pd.DataFrame,
+    *,
+    spec: SnapshotSpec,
+    sessions: pd.DatetimeIndex,
+    symbols: Sequence[str],
+    observed_at: datetime,
+    parent_id: str | None = None,
+) -> Iterator[tuple[sqlite3.Connection, str, str]]:
+    """Keep the snapshot and its optional synchronization record in one transaction."""
     if (
         sessions.empty
         or not spec.query_start <= sessions[0].date() <= sessions[-1].date() <= spec.query_end
@@ -209,7 +235,7 @@ def save_snapshot(
             (key, stamp),
         )
         _record(db, key)
-        return key
+        yield db, key, stamp
 
 
 def load_snapshot(root: Path, snapshot_id: str) -> Snapshot:

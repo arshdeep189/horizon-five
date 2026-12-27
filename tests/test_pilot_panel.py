@@ -233,3 +233,74 @@ def test_wrong_index_calendar_despite_correct_length(http):
     with pytest.raises(PilotError, match="Nifty 50 .*missing 1 .* unexpected 1"):
         run()
     assert http.call_count == 4
+
+
+def test_range_provider_limits_and_prompt(http):
+    prompt = Mock(return_value=SECRET)
+    provider = history.PilotRangeProvider(PILOT, prompt)
+    for symbols, end in ((("TCS",), history.END), (upstox.PILOT_SYMBOLS, date(2024, 1, 1))):
+        with pytest.raises(PilotError, match="scope"):
+            provider.fetch_range(symbols=symbols, start=history.START, end=end)
+    prompt.assert_not_called()
+    http.assert_not_called()
+    result = provider.fetch_range(
+        symbols=upstox.PILOT_SYMBOLS, start=history.START, end=history.END
+    )
+    prompt.assert_called_once()
+    assert result.equities.shape == (63, 5)
+    assert result.benchmark.shape == (21, 4)
+    assert result.retries is None and SECRET not in repr(provider) + repr(result)
+
+
+@pytest.fixture
+def pilot_cli(tmp_path, monkeypatch):
+    # Use exactly the same synthetic HTTP responses as the Phase 4 pilot checks.
+    monkeypatch.syspath_prepend(str(CLI.parent))
+    env = runpy.run_path(str(CLI.with_name("sync_pilot.py")))["main"].__globals__
+    env.update(
+        ROOT=tmp_path / "private" / "pilot",
+        check_paths=Mock(return_value=0),
+        fetch_pilot=Mock(return_value=PILOT),
+        _prompt=Mock(return_value=SECRET),
+    )
+    return env
+
+
+def test_private_cli_persist_refresh_and_replay(pilot_cli, monkeypatch, capsys, http):
+    ns = pilot_cli
+    http.side_effect = [*replies()[:4], *(response(k, 27, 31) for k in KEYS), *replies()[:4]]
+    for mode in (["--private"], ["--private"], ["--private", "--full"], ["--audit"]):
+        monkeypatch.setattr(sys, "argv", ["sync_pilot.py", *mode])
+        assert ns["main"]() == 0
+    assert ns["_prompt"].call_count == 3 and ns["fetch_pilot"].call_count == 3
+    assert http.call_count == 12
+    assert all(c.args[0].endswith("2023-01-31/2023-01-27") for c in http.call_args_list[4:8])
+    report = ns["audit_archive"](ns["ROOT"])
+    assert report.snapshots == 1 and report.batches == 3
+    assert len(list(ns["ROOT"].glob("*.parquet"))) == 2
+    assert all(SECRET.encode() not in path.read_bytes() for path in ns["ROOT"].iterdir())
+    out = capsys.readouterr().out
+    assert out.count("HOLD") == 4
+    assert all(s not in out for s in (SECRET, "654321", "8510", *KEYS))
+
+
+@pytest.mark.parametrize("failure", ["extra", "boundary", "orphan", "denied", "cancel"])
+def test_private_cli_redacts_and_stops(pilot_cli, monkeypatch, capsys, http, failure):
+    ns = pilot_cli
+    args = ["sync_pilot.py", "--private"]
+    if failure == "extra":
+        args.append(SECRET)
+    elif failure == "boundary":
+        ns["check_paths"].return_value = 1
+    elif failure == "orphan":
+        ns["ROOT"].mkdir(parents=True)
+        (ns["ROOT"] / "test.parquet").write_bytes(b"invented")
+    elif failure == "denied":
+        http.side_effect = [response(KEYS[0], status=403)]
+    else:
+        ns["_prompt"].side_effect = KeyboardInterrupt
+    monkeypatch.setattr(sys, "argv", args)
+    assert ns["main"]() == (2 if failure == "extra" else 1)
+    assert http.call_count == (1 if failure == "denied" else 0)
+    assert SECRET not in capsys.readouterr().out
+    assert not (ns["ROOT"] / "catalog.sqlite").exists()

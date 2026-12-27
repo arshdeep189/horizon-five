@@ -75,6 +75,9 @@ jobs:
       - name: Verify dependency consistency
         run: python -m pip check
 
+      - name: Verify synthetic incremental sync and offline replay
+        run: python examples/check_sync.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |

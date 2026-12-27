@@ -14,9 +14,11 @@ from quantlens.data.upstox import (
     fetch_daily_candles,
 )
 
+from horizon_five.data.sync import Window
 from horizon_five.data.upstox import Pilot, PilotError, validate_token
 from horizon_five.data.validation import PanelError, validate_panel
 
+PILOT_CALENDAR = "NSE/CMTR/54757 (January 2023 only)"
 START = date(2023, 1, 1)
 END = date(2023, 1, 31)
 SYMBOLS = ("TCS",)
@@ -101,7 +103,7 @@ def _fetch_window(symbol: str, token: str, start: date, end: date) -> pd.DataFra
         requested_end=end.isoformat(),
         fetched_at_utc=fetched.isoformat(),
         fetch_seconds=elapsed,
-        calendar="NSE/CMTR/54757 (January 2023 only)",
+        calendar=PILOT_CALENDAR,
         expected_sessions=len(sessions),
         zero_volume_rows=quality.zero_volume_rows,
         price_basis="unverified",
@@ -130,14 +132,45 @@ def _read_leg(symbol: str, token: str, start: date = START, end: date = END) -> 
     return bars
 
 
-def fetch_pilot_history(pilot: Pilot, *, read_token: Callable[[], str]) -> PilotHistory:
-    """Audit one fixed panel and a two-part read of TCS. Discard partial batches."""
+def _check_pilot(pilot: Pilot) -> None:
     keys = {stock.symbol: stock.instrument_key for stock in pilot.equities}
     if len(pilot.equities) != len(_EQUITY_KEYS) or keys != _EQUITY_KEYS:
         raise PilotError("Equity mappings disagree with the January pilot.")
     if pilot.benchmark != NIFTY_INDEX:
         raise PilotError("Expected the Nifty 50 price index.")
 
+
+@dataclass(frozen=True, slots=True)
+class PilotRangeProvider:
+    """Private sync adapter restricted to the existing three stocks and January 2023."""
+
+    pilot: Pilot
+    read_token: Callable[[], str] = field(repr=False)
+
+    def fetch_range(self, *, symbols: tuple[str, ...], start: date, end: date) -> Window:
+        _check_pilot(self.pilot)
+        if (
+            tuple(sorted(_EQUITY_KEYS)) != tuple(sorted(symbols))
+            or not START <= start <= end <= END
+        ):
+            raise PilotError("Outside the January pilot scope.")
+        token = self.read_token()
+        validate_token(token)
+        panels = [_read_leg(name, token, start, end) for name in _EQUITY_KEYS]
+        index = _read_leg(_INDEX, token, start, end).droplevel("symbol").drop(columns="volume")
+        index.attrs.update(kind="price_index", volume_basis="excluded")
+        bars = pd.concat(panels).sort_index()
+        bars.attrs = {
+            k: panels[0].attrs[k]
+            for k in ("source", "is_synthetic", "price_basis", "volume_basis", "calendar")
+        }
+        # QuantLens owns the HTTP retry policy and does not expose its attempt count.
+        return Window(bars, index, retries=None)
+
+
+def fetch_pilot_history(pilot: Pilot, *, read_token: Callable[[], str]) -> PilotHistory:
+    """Audit one fixed panel and a two-part read of TCS. Discard partial batches."""
+    _check_pilot(pilot)
     token = read_token()
     validate_token(token)
     before = perf_counter()

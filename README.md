@@ -28,6 +28,12 @@ Run `python examples/check_snapshots.py` to reconstruct three synthetic snapshot
 
 [Dataset identities](docs/catalog.md) · [Immutable files](docs/parquet.md) · [Snapshot design and replay](docs/snapshots.md)
 
+## Test an incremental update
+
+Run `python examples/check_sync.py` offline. A synthetic archive grows from 20 to 25 sessions. A short refresh catches a recent stock correction and misses an older index revision. A full read finds the older change. The exercise moves the archive and replays all three snapshots.
+
+[Refresh options, integrity checks and limitations](docs/sync.md)
+
 ## Verify the pipeline
 
 ```sh

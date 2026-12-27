@@ -73,4 +73,4 @@ Replay checks the manifest digest, catalog links, the immediate parent record wh
 
 - Use an existing local directory supporting hard links, such as a private folder on NTFS. File and catalog checks assume trusted local storage. Never publish the private archive.
 - Writers use one SQLite transaction for the snapshot and its component registrations. A failure can leave unregistered files on disk. Only a byte-identical retry may adopt them. Back up the catalog and objects together when writers are idle.
-- This version works with complete, in-memory panels. It does not implement incremental synchronization, dynamic index membership, historical price verification or a training pipeline. Reproducing an ML run will also require the code, environment, model settings and seeds.
+- Snapshots contain complete, in-memory panels. The [sync layer](sync.md) can fetch new and revised dates incrementally. Dynamic index membership, historical price verification and model training remain separate work. Reproducing an ML run will also require the code, environment, model settings and seeds.
