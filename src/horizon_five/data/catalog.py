@@ -2,8 +2,8 @@
 
 import json
 import sqlite3
-from collections.abc import Sequence
-from contextlib import closing
+from collections.abc import Iterator, Sequence
+from contextlib import closing, contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from hashlib import sha256
@@ -113,6 +113,23 @@ def register_panel(
     Supply an external calendar and universe, an aware receipt time and a dedicated
     local database path. The caller owns the directory. No OHLCV rows are stored.
     """
+    with _registration(
+        path, bars, spec=spec, sessions=sessions, symbols=symbols, observed_at=observed_at
+    ) as (_, receipt, _):
+        return receipt
+
+
+@contextmanager
+def _registration(
+    path: Path,
+    bars: pd.DataFrame,
+    *,
+    spec: PanelSpec,
+    sessions: pd.DatetimeIndex,
+    symbols: Sequence[str],
+    observed_at: datetime,
+) -> Iterator[tuple[sqlite3.Connection, Receipt, str]]:
+    """Keep the transaction open until any associated file checks have passed."""
     if type(observed_at) is not datetime or observed_at.utcoffset() is None:
         raise ValueError("Expected a timezone-aware datetime for observed_at")
     stamp = observed_at.astimezone(UTC).isoformat(timespec="microseconds")
@@ -149,4 +166,4 @@ def register_panel(
                VALUES (?, ?) ON CONFLICT(version_id, observed_at_utc) DO NOTHING""",
             (version_id, stamp),
         )
-        return Receipt(version_id, version.rowcount == 1, observation.rowcount == 1)
+        yield db, Receipt(version_id, version.rowcount == 1, observation.rowcount == 1), header

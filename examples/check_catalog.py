@@ -23,7 +23,8 @@ SPEC = PanelSpec(
 )
 
 
-def main() -> None:
+def correction_case() -> tuple[pd.DatetimeIndex, pd.DataFrame, pd.DataFrame]:
+    """The same six fictional sessions for the catalog and storage checks."""
     sessions = synthetic_sessions(6)
     keys = pd.MultiIndex.from_product([sessions, SYMBOLS], names=["date", "symbol"])
     bars = pd.DataFrame(
@@ -35,6 +36,11 @@ def main() -> None:
     bars.loc[endpoint, "close"] = 99.75
     revised = bars.copy()
     revised.loc[endpoint, "close"] = 100.25
+    return sessions, bars, revised
+
+
+def main() -> None:
+    sessions, bars, revised = correction_case()
     first_read = datetime(2023, 2, 1, 12, tzinfo=UTC)
 
     print("SYNTHETIC | 2 stocks x 6 sessions | Temporary SQLite catalog")
