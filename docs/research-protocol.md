@@ -18,6 +18,12 @@ A close of ₹100 followed by an opening price of ₹103 and a fifth close of �
 
 Pilot TCS, ICICIBANK and RELIANCE with the Nifty 50 price index as context. Verify coverage, corporate actions, volume units, dated identifiers and the exchange calendar before expanding to a fixed panel of 12 stocks. Present-day selection introduces survivorship bias. The results apply to this panel. Historical data revisions can also limit point-in-time claims.
 
+### Phase 6C decision before real-data fitting
+
+The [candidate list and eligibility policy](readiness.md) are frozen independently of outcomes. For each signal date t, use the 60 scheduled sessions through t inclusive. Require a validated bar on each date, a continuous verified identity, reviewed corporate actions, comparable units and a median daily raw close times shares traded of at least ₹100,000,000. Finalized data and identity evidence must be available by the existing cutoff. Retain each rejection reason. Re-evaluate on the next date without backfilling skipped forecasts.
+
+The January sample cannot meet the lookback. No real equity has been admitted. The 2023 calendar supports the controlled exercise only. Keep 2024–2025 sealed.
+
 ## Evaluation design
 
 Proposed dates depend on an outcome-blind coverage check. Record any revisions and reasons before inspecting outcomes.

@@ -84,6 +84,9 @@ jobs:
       - name: Check the 2023 session clock and synthetic adjustments
         run: python examples/check_adjustments.py
 
+      - name: Check the frozen candidate policy on fictional inputs
+        run: python examples/check_readiness.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |

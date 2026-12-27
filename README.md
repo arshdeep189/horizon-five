@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 6B · Trading sessions and share adjustments.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 6C · Research universe and data readiness.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -41,6 +41,10 @@ Run `python examples/check_actions.py` offline to compare a split, a bonus and a
 ## Reconstruct comparable prices
 
 Run `python examples/check_adjustments.py` offline. A fictional split and bonus turn an apparent 66% loss into a 2% gain. The exercise also removes the fifth close to check that the next price cannot replace it. The [2023 pilot calendar and adjustment rules](docs/adjustments.md) explain the boundaries of this experiment.
+
+## Check research eligibility
+
+Run `python examples/check_readiness.py` offline to test the 60-session liquidity rule, a missing bar and an identifier change on fictional stocks. The [frozen plan and pilot quality report](docs/readiness.md) distinguish 12 candidates, three pilot symbols and zero real admissions. The January pilot remains on hold. The next research step is five-session target construction on synthetic data.
 
 ## Verify the pipeline
 
