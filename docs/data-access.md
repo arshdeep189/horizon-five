@@ -2,7 +2,7 @@
 
 **Phase 4.1 · Public terms reviewed 27 December 2026 · No live fetch in this step**
 
-Use Upstox for a small, private historical data pilot under the account holder's own access. Use independently generated synthetic data for every public demonstration. The account, entitlements, per-instrument coverage and historical adjustment basis have yet to be tested.
+Use Upstox for a small, private historical data pilot under the account holder's own access. Use independently generated synthetic data for every public demonstration. The original access plan is preserved below. [Phase 13B.3 closed the pilot](upstox-decision.md) and retained the source for private comparisons only.
 
 ## Source register
 

@@ -17,7 +17,8 @@ from horizon_five.data.issuer import (
     PROBES,
     Comparison,
     Reference,
-    compare_month,
+    ScaleAudit,
+    diagnose_month,
     fetch_january_probe,
     parse_line,
 )
@@ -42,7 +43,8 @@ def demo() -> None:
             if symbol in PROBES
             else Comparison("REPORT_MATCH", "TOTAL_MATCH", "NOT_TESTED")
         )
-        if compare_month(frame, ref) != expected:
+        report, scales = diagnose_month(frame, ref)
+        if report != expected or not scales.fits or not scales.common_price_scale:
             raise RuntimeError("Issuer comparison failed")
     print("SYNTHETIC | Five fictional January comparisons passed | Offline")
 
@@ -62,7 +64,30 @@ def _show(symbol: str, result: Comparison) -> None:
     print(f"JAN | {symbol} | Price {result.price} | Volume {result.volume}{extra}")
 
 
-def _probes(refs: dict[str, Reference]) -> int:
+def _show_scales(symbol: str, audit: ScaleAudit) -> None:
+    fields = ("high", "low", "close") if symbol == "PFC" else ("high", "low")
+    ratios = " ".join(
+        f"{name}={float(value):.8f}"
+        for name, value in zip(fields, audit.price_factors, strict=True)
+    )
+    source = "event" if audit.volume_factor is None else "volume"
+    common = "POSSIBLE" if audit.common_price_scale else "REJECTED"
+    fit = "FITS" if audit.fits else "MISSES"
+    print(f"LOCAL | {symbol} | {ratios} | One price scale {common}")
+    print(
+        f"LOCAL | {symbol} | {source}={float(audit.tested_factor):.8f} | {fit} | "
+        f"Max gap INR {float(audit.max_price_gap):.8f}"
+    )
+
+
+def _report(frame: pd.DataFrame, ref: Reference, factors: bool) -> None:
+    comparison, audit = diagnose_month(frame, ref)
+    _show(ref.symbol, comparison)
+    if factors:
+        _show_scales(ref.symbol, audit)
+
+
+def _probes(refs: dict[str, Reference], factors: bool) -> int:
     print("PRIVATE | Two January price probes and three issuer action histories | No writes")
     token = _prompt()
     validate_token(token)
@@ -70,7 +95,7 @@ def _probes(refs: dict[str, Reference]) -> int:
     for symbol in PROBES:
         try:
             frame = fetch_january_probe(symbol, token=token)
-            _show(symbol, compare_month(frame, refs[symbol]))
+            _report(frame, refs[symbol], factors)
         except PilotError as exc:
             print(f"REVIEW | {symbol} | Probe incomplete | {exc}")
             failed = True
@@ -89,8 +114,10 @@ def main() -> int:
     if not args:
         demo()
         return 0
-    if args not in (["--private"], ["--private", "--probes"]):
-        print("Use --private [--probes]. Supply no other arguments.")
+    factors = args[-1] == "--factors"
+    mode = args[:-1] if factors else args
+    if mode not in (["--private"], ["--private", "--probes"]):
+        print("Use --private [--probes] [--factors]. Supply no other arguments.")
         return 2
     try:
         if check_paths():
@@ -106,12 +133,16 @@ def main() -> int:
         if live and not all(symbol in refs for symbol in PROBES):
             print("STOP | Include PFC and HAL for --probes.")
             return 1
+        if factors:
+            print("PRIVATE | Keep LOCAL lines on this machine. No numerical corrections applied.")
         panel = state.equities
         january = panel.loc[panel.index.get_level_values("date").month == 1]
         for symbol in PILOT_SYMBOLS:
             frame = january.xs(symbol, level="symbol", drop_level=False)
-            _show(symbol, compare_month(frame, refs[symbol]))
-        status = _probes(refs) if live else 0
+            _report(frame, refs[symbol], factors)
+        status = _probes(refs, factors) if live else 0
+        if factors:
+            print("POLICY | Pilot closed | Upstox alone is insufficient for this study")
         print(HOLD)
         return status
     except (KeyboardInterrupt, EOFError, getpass.GetPassWarning):

@@ -92,11 +92,54 @@ def _price_status(observed: tuple[Fraction, ...], ref: Reference) -> str:
     return "MIXED_DIFFERENCE"
 
 
-def compare_month(frame: pd.DataFrame, ref: Reference) -> Comparison:
-    """Require one complete, named January panel, even for two summary statistics."""
+@dataclass(frozen=True, slots=True, repr=False)
+class ScaleAudit:
+    """Private monthly diagnostics only. No corrected bars or admission decision."""
+
+    price_factors: tuple[Fraction, ...]
+    volume_factor: Fraction | None
+    common_price_scale: bool
+    tested_factor: Fraction
+    max_price_gap: Fraction
+
+    @property
+    def fits(self) -> bool:
+        """Does the independently chosen factor explain every tested price field?"""
+        return self.max_price_gap <= _TOLERANCE
+
+
+def _measure(
+    observed: tuple[Fraction, ...], ref: Reference, volume_factor: Fraction | None
+) -> ScaleAudit:
+    # For each observed price P and reported R, allow |P - R*s| <= tolerance.
+    # The common multiplier s = 1/F must lie in all intervals at once.
+    pairs = tuple(zip(observed, ref.prices, strict=True))
+    lower = max((p - _TOLERANCE) / r for p, r in pairs)
+    upper = min((p + _TOLERANCE) / r for p, r in pairs)
+    # No optimization. Use the volume ratio, or a known event when no total exists.
+    factor = volume_factor if volume_factor is not None else CONTROLS[ref.symbol].factor
+    return ScaleAudit(
+        price_factors=tuple(r / p for p, r in pairs),
+        volume_factor=volume_factor,
+        common_price_scale=lower <= upper,
+        tested_factor=factor,
+        max_price_gap=max(abs(p - r / factor) for p, r in pairs),
+    )
+
+
+def diagnose_month(frame: pd.DataFrame, ref: Reference) -> tuple[Comparison, ScaleAudit]:
+    """Compare monthly summaries using the same dates and issuer conventions throughout."""
     symbol = ref.symbol
     if symbol not in (*PILOT_SYMBOLS, *PROBES):
         raise ValueError("Unexpected symbol")
+    expected = 3 if symbol == "PFC" else 2
+    if len(ref.prices) != expected or not all(p > 0 for p in ref.prices):
+        raise ValueError("Check issuer price fields")
+    if symbol in PILOT_SYMBOLS:
+        if type(ref.shares) is not int or ref.shares <= 0:
+            raise ValueError("Missing share count or invalid volume")
+    elif ref.shares is not None:
+        raise ValueError("No share total for this probe")
     report = validate_panel(frame, sessions=january_sessions(), symbols=(symbol,))
     if report.zero_volume_rows:
         raise ValueError("Review zero volume")
@@ -106,20 +149,25 @@ def compare_month(frame: pd.DataFrame, ref: Reference) -> Comparison:
         extrema = (frame.high.max(), frame.low.min())
     if symbol == "PFC":
         extrema += (frame.close.iloc[-1],)
-    price = _price_status(tuple(Fraction(str(x)) for x in extrema), ref)
-    if symbol in PROBES:
+    observed = tuple(Fraction(str(x)) for x in extrema)
+    price = _price_status(observed, ref)
+    if ref.shares is None:
         # If v = n * p/q with n whole shares and p/q reduced, p must divide v.
         numerator = CONTROLS[symbol].factor.numerator
         possible = all(int(v) % numerator == 0 for v in frame.volume)
         scale = "NOT_RULED_OUT" if possible else "RULED_OUT"
-        return Comparison(price, "NO_REFERENCE", scale)
-    if ref.shares is None:
-        raise ValueError("Missing share count")
+        return Comparison(price, "NO_REFERENCE", scale), _measure(observed, ref, None)
     total = sum(map(int, frame.volume))
     volume = "TOTAL_MATCH"
     if total != ref.shares:
         volume = "TOTAL_BELOW" if total < ref.shares else "TOTAL_ABOVE"
-    return Comparison(price, volume, "NOT_TESTED")
+    result = Comparison(price, volume, "NOT_TESTED")
+    return result, _measure(observed, ref, Fraction(total, ref.shares))
+
+
+def compare_month(frame: pd.DataFrame, ref: Reference) -> Comparison:
+    """Return only the original categorical report for callers that need no amounts."""
+    return diagnose_month(frame, ref)[0]
 
 
 def fetch_january_probe(symbol: str, *, token: str) -> pd.DataFrame:

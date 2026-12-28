@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 13B.2 · Issuer cross-checks.** The local pilot now compares January 2023 price ranges and share counts with company filings and checks for gaps in dividend records. The walk-forward results still use two fictional equities. No NSE equity has been admitted to training.
+**Phase 13B.3 · Upstox pilot closed.** The [data decision](docs/upstox-decision.md) keeps Upstox as a private comparison source. The pilot did not establish the price, volume, event history and historical availability required for real training. All reported model comparisons use fictional equities. The 2024–2025 test period remains sealed.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
