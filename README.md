@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 13B.1 · Private data checks.** The walk-forward results still use two fictional equities. A separate local pilot checks whether historical price and volume records are comparable across corporate actions. No NSE equity has been admitted to training.
+**Phase 13B.2 · Issuer cross-checks.** The local pilot now compares January 2023 price ranges and share counts with company filings and checks for gaps in dividend records. The walk-forward results still use two fictional equities. No NSE equity has been admitted to training.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -77,6 +77,8 @@ Run `python examples/check_calibration.py --save` offline. A fresh sigmoid uses 
 ## Check the private data workflow
 
 Run `python examples/check_real_data.py` for three offline checks using invented values. The [private pilot instructions](docs/real-data.md) cover the separate January–June 2023 archive, comparison against January and optional corporate-action probes. A successful audit confirms file integrity and coverage only. The 2024–2025 holdout remains sealed.
+
+Run `python examples/check_issuer.py` for five fictional monthly comparisons. The [issuer checks](docs/issuer-checks.md) explain why the price columns differ by company, which volumes can be independently compared and why even an exact match leaves training on hold.
 
 ## Verify the pipeline
 

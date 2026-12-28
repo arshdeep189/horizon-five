@@ -46,6 +46,11 @@ def _amount(value: object) -> Decimal:
 def _event(row: dict, effective: date) -> Event:
     if effective not in _SESSIONS:
         raise PilotError("Event outside January trading sessions. Review effective date.")
+    return _event_details(row, effective)
+
+
+def _event_details(row: dict, effective: date) -> Event:
+    """Decode a row after the caller has established its window and session."""
     kind = row["name"].strip().lower()
     if kind not in {"dividend", "split", "bonus", "rights"}:
         kind = "other"

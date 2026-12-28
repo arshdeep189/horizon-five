@@ -111,6 +111,9 @@ jobs:
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 
+      - name: Compare fictional monthly issuer statistics
+        run: python examples/check_issuer.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |
