@@ -102,6 +102,9 @@ jobs:
       - name: Verify paired losses and synthetic evaluation report
         run: python examples/check_evaluation.py --save
 
+      - name: Compare five synthetic forecasts under the frozen search protocol
+        run: python examples/check_trees.py --save
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |

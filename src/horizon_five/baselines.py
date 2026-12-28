@@ -65,7 +65,13 @@ class Baselines:
         return frame
 
 
-def fit_baselines(fit: Block) -> Baselines:
+def logistic_pipeline(c: float) -> Pipeline:
+    """Return a fresh training-only standardizer and L2 logistic model."""
+    params = {**LOGISTIC, "C": c}
+    return Pipeline([("scale", StandardScaler()), ("model", LogisticRegression(**params))])
+
+
+def fit_baselines(fit: Block, *, rates_only: bool = False) -> Baselines:
     """Use only the purged fitting block, never calibration or evaluation labels."""
     x, y = fit.x, fit.y
     _schema(x)
@@ -74,11 +80,13 @@ def fit_baselines(fit: Block) -> Baselines:
     pooled = _rate(y)
     momentum = {bool(k): _rate(v) for k, v in y.groupby(x["log_return_5"].gt(0))}
     by_stock = {s: _rate(v) for s, v in y.groupby(level="symbol", observed=True)}
+    if rates_only:
+        return Baselines(pooled, momentum, by_stock, None, "RATES_ONLY")
     if y.nunique() != 2:
         return Baselines(pooled, momentum, by_stock, None, "SINGLE_CLASS")
 
     # Fit on unscaled rows once. Keep this scaler with the estimator for inference.
-    pipe = Pipeline([("scale", StandardScaler()), ("model", LogisticRegression(**LOGISTIC))])
+    pipe = logistic_pipeline(LOGISTIC["C"])
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", ConvergenceWarning)

@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 11 · Forecast evaluation.** The walk-forward experiment compares three models on two fictional stocks. The real-market research question remains open.
+**Phase 12 · Tree models and chronological selection.** The walk-forward experiment compares five probability forecasts on two fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -65,6 +65,10 @@ Run `python examples/check_baselines.py --save` offline to compare historical fr
 ## Inspect forecast quality
 
 Run `python examples/check_evaluation.py --save` to reproduce the synthetic comparison and save a self-contained HTML report and machine-readable JSON in `runs/`. Open the HTML file locally. Switch between pooled and per-fold scores to inspect calibration, the precision–recall curve and confusion counts. [Evaluation conventions](docs/evaluation.md) cover score weighting and undefined metrics.
+
+## Compare logistic regression, Random Forest and XGBoost
+
+Run `python examples/check_trees.py --save` for a five-way comparison against both rate benchmarks. The [fixed search protocol](docs/tree-protocol.md) limits each fitted family to three configurations. Only earlier evaluation windows completed before the calibration boundary can influence a choice. The [synthetic study](docs/trees.md) explains the train-to-validation gaps and the saved run. The Phase 11 HTML example remains the original three-model diagnostic.
 
 ## Verify the pipeline
 

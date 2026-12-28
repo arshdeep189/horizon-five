@@ -14,6 +14,8 @@ dependencies = [
     "pyarrow==26.0.1",
     "requests>=2.32.3,<3",
     "scikit-learn==1.7.2",
+    "xgboost-cpu==3.0.5; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "xgboost==3.0.5; sys_platform != 'linux' or platform_machine != 'x86_64'",
     "quantlens @ https://github.com/arshdeep189/technical-analysis-screener/releases/download/v1.1.0/quantlens-1.1.0-py3-none-any.whl#sha256=eec01f27d36dda0dd14fae47d09212529d2d1365d8748d8cfbf810a10f89c5a5",
 ]
 

@@ -83,18 +83,26 @@ class Run:
         data = json.dumps(payload, sort_keys=True, allow_nan=False, indent=2).encode()
         key = sha256(data).hexdigest()
         root.mkdir(parents=True, exist_ok=True)
-        path = root / f"baselines-{key}.json"
+        prefix = (
+            "trees" if self.manifest.get("experiment") == "horizon-five/trees/v1" else "baselines"
+        )
+        path = root / f"{prefix}-{key}.json"
         _publish(path, data, key)
         return path
 
 
-def run_baselines(x: pd.DataFrame, outcomes: pd.DataFrame, plans: tuple[Fold, ...]) -> Run:
-    """Fit fresh benchmarks for each fold, then attach labels only after prediction."""
+def validate_plans(plans: tuple[Fold, ...]) -> None:
+    """Require a common fit origin and strictly expanding, disjoint evaluation blocks."""
     if not plans or any(
         a.stop > b.evaluation or a.start != b.start or a.calibration >= b.calibration
         for a, b in zip(plans[:-1], plans[1:], strict=True)
     ):
         raise ValueError("Require expanding folds with non-overlapping evaluation dates")
+
+
+def run_baselines(x: pd.DataFrame, outcomes: pd.DataFrame, plans: tuple[Fold, ...]) -> Run:
+    """Fit fresh benchmarks for each fold, then attach labels only after prediction."""
+    validate_plans(plans)
     calibration = []
     evaluation = []
     reports = []
