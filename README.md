@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 12 · Tree models and chronological selection.** The walk-forward experiment compares five probability forecasts on two fictional stocks. The real-market research question remains open.
+**Phase 13 · Probability calibration and explanation.** The walk-forward study compares raw and recalibrated forecasts on two fictional equities. Applying a sigmoid increased log loss for logistic regression and XGBoost in this synthetic run. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -69,6 +69,10 @@ Run `python examples/check_evaluation.py --save` to reproduce the synthetic comp
 ## Compare logistic regression, Random Forest and XGBoost
 
 Run `python examples/check_trees.py --save` for a five-way comparison against both rate benchmarks. The [fixed search protocol](docs/tree-protocol.md) limits each fitted family to three configurations. Only earlier evaluation windows completed before the calibration boundary can influence a choice. The [synthetic study](docs/trees.md) explains the train-to-validation gaps and the saved run. The Phase 11 HTML example remains the original three-model diagnostic.
+
+## Check calibration and explain errors
+
+Run `python examples/check_calibration.py --save` offline. A fresh sigmoid uses only the reserved outcomes in its own fold. The [prespecified procedure](docs/calibration-protocol.md) keeps the original forecasts when the fit is unusable. The [results and worked example](docs/calibration.md) cover a shift in outcome frequencies, shared model errors, correlated indicators and feature-group tests. The public workflow still uses synthetic inputs. See the [private data admission checks](docs/readiness.md) before considering real training.
 
 ## Verify the pipeline
 

@@ -63,7 +63,7 @@ def _digest(frame: pd.DataFrame) -> str:
 
 @dataclass(frozen=True, slots=True)
 class Run:
-    """Raw probability ledgers, kept separate by role. No serialized estimators."""
+    """Probability ledgers, kept separate by role. No serialized estimators."""
 
     evaluation: pd.DataFrame
     calibration: pd.DataFrame
@@ -83,9 +83,10 @@ class Run:
         data = json.dumps(payload, sort_keys=True, allow_nan=False, indent=2).encode()
         key = sha256(data).hexdigest()
         root.mkdir(parents=True, exist_ok=True)
-        prefix = (
-            "trees" if self.manifest.get("experiment") == "horizon-five/trees/v1" else "baselines"
-        )
+        prefix = {
+            "horizon-five/trees/v1": "trees",
+            "horizon-five/calibration/v1": "calibration",
+        }.get(self.manifest.get("experiment"), "baselines")
         path = root / f"{prefix}-{key}.json"
         _publish(path, data, key)
         return path

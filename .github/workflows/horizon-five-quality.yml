@@ -105,6 +105,9 @@ jobs:
       - name: Compare five synthetic forecasts under the frozen search protocol
         run: python examples/check_trees.py --save
 
+      - name: Check disjoint calibration and raw model explanations
+        run: python examples/check_calibration.py --save
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |
