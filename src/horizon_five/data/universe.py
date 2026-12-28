@@ -81,8 +81,25 @@ def screen_synthetic(
     Never use a future endpoint or an observed-row shift to select forecasts.
     """
 
-    def hold(code: str) -> Decision:
-        return Decision(symbol, day, (code,))
+    decision, _ = prepare_synthetic(
+        bars, symbol=symbol, day=day, identities=identities, available_at=available_at, book=book
+    )
+    return decision
+
+
+def prepare_synthetic(
+    bars: pd.DataFrame,
+    *,
+    symbol: str,
+    day: date,
+    identities: pd.Series,
+    available_at: datetime,
+    book: Book,
+) -> tuple[Decision, pd.DataFrame | None]:
+    """Return the existing decision and its exact as-of history only when eligible."""
+
+    def hold(code: str) -> tuple[Decision, None]:
+        return Decision(symbol, day, (code,)), None
 
     if (
         not isinstance(symbol, str)
@@ -100,7 +117,7 @@ def screen_synthetic(
         return hold("NO_FORECAST_CLOCK")
     days = sessions(date(2023, 1, 1), day)[-WINDOW:]
     if reasons := history_reasons(len(days)):
-        return Decision(symbol, day, reasons)
+        return Decision(symbol, day, reasons), None
     if (
         not isinstance(identities.index, pd.DatetimeIndex)
         or identities.index.tz is not None
@@ -134,4 +151,4 @@ def screen_synthetic(
         for price, volume in zip(window["close"], window["volume"], strict=True)
     )
     reasons = () if typical >= MIN_INR else ("LOW_LIQUIDITY",)
-    return Decision(symbol, day, reasons, typical)
+    return Decision(symbol, day, reasons, typical), None if reasons else comparable
