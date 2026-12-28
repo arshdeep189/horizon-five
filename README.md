@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 10 · Probability baselines.** The walk-forward experiment compares three models on two fictional stocks. The real-market research question remains open.
+**Phase 11 · Forecast evaluation.** The walk-forward experiment compares three models on two fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -61,6 +61,10 @@ Run `python examples/check_walk_forward.py` for four expanding folds on a fictio
 ## Compare probability baselines
 
 Run `python examples/check_baselines.py --save` offline to compare historical frequency, momentum and logistic regression on the same dates. The [benchmark protocol](docs/baselines.md) explains date weighting, unscored predictions and the local JSON record in `runs/`. All probabilities in this experiment are synthetic and uncalibrated.
+
+## Inspect forecast quality
+
+Run `python examples/check_evaluation.py --save` to reproduce the synthetic comparison and save a self-contained HTML report and machine-readable JSON in `runs/`. Open the HTML file locally. Switch between pooled and per-fold scores to inspect calibration, the precision–recall curve and confusion counts. [Evaluation conventions](docs/evaluation.md) cover score weighting and undefined metrics.
 
 ## Verify the pipeline
 

@@ -21,8 +21,8 @@ from horizon_five.walk_forward import Fold, prepare_fold
 EPSILON = 1e-15
 
 
-def date_scores(target: pd.Series, probability: pd.Series) -> dict[str, float]:
-    """Equal-weight stocks within each date, then equal-weight the dates."""
+def daily_scores(target: pd.Series, probability: pd.Series) -> pd.DataFrame:
+    """Compute equal-stock losses per date before any time aggregation."""
     _keys(target.index)
     if target.empty or not target.index.equals(probability.index) or not target.isin([0, 1]).all():
         raise ValueError("Expected paired binary outcomes and probabilities")
@@ -38,7 +38,12 @@ def date_scores(target: pd.Series, probability: pd.Series) -> dict[str, float]:
         },
         index=target.index,
     )
-    return losses.groupby(level="date").mean().mean().to_dict()
+    return losses.groupby(level="date").mean()
+
+
+def date_scores(target: pd.Series, probability: pd.Series) -> dict[str, float]:
+    """Equal-weight stocks within each date, then equal-weight the dates."""
+    return daily_scores(target, probability).mean().to_dict()
 
 
 def _scores(frame: pd.DataFrame) -> dict:

@@ -99,6 +99,9 @@ jobs:
       - name: Compare synthetic probabilistic baselines
         run: python examples/check_baselines.py
 
+      - name: Verify paired losses and synthetic evaluation report
+        run: python examples/check_evaluation.py --save
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |
