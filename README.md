@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 8 · Causal feature engineering.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 9 · Walk-forward validation.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -53,6 +53,10 @@ Run `python examples/check_targets.py` offline. The exercise scores 48 of 63 fic
 ## Build signal-time features
 
 Run `python examples/check_features.py` offline. A changed future close flips a fictional target while all 11 earlier inputs remain identical. The [feature definitions and timing rules](docs/features.md) cover the 60-session window, QuantLens integration and missing data policy.
+
+## Check temporal validation
+
+Run `python examples/check_walk_forward.py` for four expanding folds on a fictional two-stock panel. The [split rules and audit](docs/walk-forward.md) explain how the example purges crossing labels, checks availability and isolates calibration. Only the 2023 pilot calendar is used. The final 2024–2025 period stays sealed.
 
 ## Verify the pipeline
 
