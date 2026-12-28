@@ -2,9 +2,9 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 9 · Walk-forward validation.** The first logistic regression uses six fictional stocks. The real-market research question remains open.
+**Phase 10 · Probability baselines.** The walk-forward experiment compares three models on two fictional stocks. The real-market research question remains open.
 
-The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast will provide a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
+The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
 ## Run the experiment
 
@@ -57,6 +57,10 @@ Run `python examples/check_features.py` offline. A changed future close flips a 
 ## Check temporal validation
 
 Run `python examples/check_walk_forward.py` for four expanding folds on a fictional two-stock panel. The [split rules and audit](docs/walk-forward.md) explain how the example purges crossing labels, checks availability and isolates calibration. Only the 2023 pilot calendar is used. The final 2024–2025 period stays sealed.
+
+## Compare probability baselines
+
+Run `python examples/check_baselines.py --save` offline to compare historical frequency, momentum and logistic regression on the same dates. The [benchmark protocol](docs/baselines.md) explains date weighting, unscored predictions and the local JSON record in `runs/`. All probabilities in this experiment are synthetic and uncalibrated.
 
 ## Verify the pipeline
 
