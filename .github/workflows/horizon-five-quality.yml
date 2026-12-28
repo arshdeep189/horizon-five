@@ -108,6 +108,9 @@ jobs:
       - name: Check disjoint calibration and raw model explanations
         run: python examples/check_calibration.py --save
 
+      - name: Check price and volume diagnostics using fictional bars
+        run: python examples/check_real_data.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |

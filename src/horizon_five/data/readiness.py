@@ -11,14 +11,14 @@ from horizon_five.data.audit import audit_archive
 from horizon_five.data.benchmark import validate_benchmark
 from horizon_five.data.calendar import sessions
 from horizon_five.data.history import END, PILOT_CALENDAR, START
-from horizon_five.data.snapshots import SnapshotSpec, load_snapshot
+from horizon_five.data.snapshots import Snapshot, SnapshotSpec, load_snapshot
 from horizon_five.data.universe import CANDIDATES, Decision, history_reasons
 from horizon_five.data.upstox import PILOT_SYMBOLS
 from horizon_five.data.validation import validate_panel
 
 
-def assess_pilot(root: Path, expected: SnapshotSpec) -> tuple[Decision, ...]:
-    """Audit an idle, trusted archive without returning prices or authorizing training."""
+def audited_head(root: Path) -> Snapshot:
+    """Replay the unique head of an idle private archive after integrity checks."""
     if any(p.is_symlink() or p.is_junction() for p in (root.parent, root, root / "catalog.sqlite")):
         raise ValueError("Unexpected pilot path")
     if audit_archive(root).unreferenced_files:
@@ -32,7 +32,12 @@ def assess_pilot(root: Path, expected: SnapshotSpec) -> tuple[Decision, ...]:
         """).fetchall()
     if len(heads) != 1:
         raise ValueError("No unique pilot snapshot")
-    state = load_snapshot(root, heads[0][0])
+    return load_snapshot(root, heads[0][0])
+
+
+def assess_pilot(root: Path, expected: SnapshotSpec) -> tuple[Decision, ...]:
+    """Audit the January archive without returning prices or authorizing training."""
+    state = audited_head(root)
     m = state.manifest
     if (
         expected.panel.source != "upstox.v3.historical-candle"

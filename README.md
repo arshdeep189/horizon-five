@@ -2,7 +2,7 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 13 · Probability calibration and explanation.** The walk-forward study compares raw and recalibrated forecasts on two fictional equities. Applying a sigmoid increased log loss for logistic regression and XGBoost in this synthetic run. The real-market research question remains open.
+**Phase 13B.1 · Private data checks.** The walk-forward results still use two fictional equities. A separate local pilot checks whether historical price and volume records are comparable across corporate actions. No NSE equity has been admitted to training.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -73,6 +73,10 @@ Run `python examples/check_trees.py --save` for a five-way comparison against bo
 ## Check calibration and explain errors
 
 Run `python examples/check_calibration.py --save` offline. A fresh sigmoid uses only the reserved outcomes in its own fold. The [prespecified procedure](docs/calibration-protocol.md) keeps the original forecasts when the fit is unusable. The [results and worked example](docs/calibration.md) cover a shift in outcome frequencies, shared model errors, correlated indicators and feature-group tests. The public workflow still uses synthetic inputs. See the [private data admission checks](docs/readiness.md) before considering real training.
+
+## Check the private data workflow
+
+Run `python examples/check_real_data.py` for three offline checks using invented values. The [private pilot instructions](docs/real-data.md) cover the separate January–June 2023 archive, comparison against January and optional corporate-action probes. A successful audit confirms file integrity and coverage only. The 2024–2025 holdout remains sealed.
 
 ## Verify the pipeline
 
