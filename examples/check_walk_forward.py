@@ -14,7 +14,7 @@ from horizon_five.targets import build_targets
 from horizon_five.walk_forward import expanding_plan, prepare_fold, stack_features
 
 
-def experiment():
+def experiment_with_market():
     """Use 59 warm-up dates and 105 signal dates without inspecting market outcomes."""
     days = sessions(date(2023, 1, 1), date(2023, 12, 31))[: WINDOW - 1 + 105]
     universe = {"ALPHA": "ONE", "BETA": "TWO"}
@@ -53,7 +53,12 @@ def experiment():
     plans = expanding_plan(
         days[WINDOW - 1].date(), initial=30, calibration=15, evaluation=15, folds=4
     )
-    return x, y, plans
+    return x, y, plans, market.benchmark
+
+
+def experiment():
+    """Preserve the original three-part interface."""
+    return experiment_with_market()[:3]
 
 
 def main() -> None:

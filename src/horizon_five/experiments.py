@@ -86,6 +86,7 @@ class Run:
         prefix = {
             "horizon-five/trees/v1": "trees",
             "horizon-five/calibration/v1": "calibration",
+            "horizon-five/uncertainty/v1": "uncertainty",
         }.get(self.manifest.get("experiment"), "baselines")
         path = root / f"{prefix}-{key}.json"
         _publish(path, data, key)

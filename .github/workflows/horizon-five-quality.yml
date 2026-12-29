@@ -108,6 +108,9 @@ jobs:
       - name: Check disjoint calibration and raw model explanations
         run: python examples/check_calibration.py --save
 
+      - name: Audit synthetic uncertainty and the frozen evaluation plan
+        run: python examples/check_uncertainty.py --save
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 

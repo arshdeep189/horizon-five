@@ -1,0 +1,74 @@
+{
+  "schema": "horizon-five/synthetic-freeze/v1",
+  "scope": "synthetic_only",
+  "protocols": {
+    "tree": "f86d06fd170fb6ef17b5ef0deae170136abe9912f669fec74509fb5ca6d48f6e",
+    "calibration": "a466d1ad53f88141c7a79255dcec3d75001b8434215b426d381d6a71f842d826"
+  },
+  "development": {
+    "fixture_seed": 42,
+    "evaluation_folds": 4,
+    "scored_dates_per_fold": 10,
+    "control_seeds": [1401, 1402, 1403, 1404, 1405]
+  },
+  "candidate": {
+    "recipe": "lr_1",
+    "family": "logistic",
+    "preprocessing": "StandardScaler on fitting rows only",
+    "parameters": {
+      "C": 1.0, "solver": "lbfgs", "penalty": "l2", "max_iter": 1000,
+      "tol": 1e-8, "random_state": 42, "class_weight": null
+    },
+    "calibration": "raw",
+    "features": [
+      "log_return_1", "log_return_5", "log_return_20", "lag_return_1",
+      "sma_distance_20", "rsi_centered_14", "volatility_20", "atr_ratio_14",
+      "relative_volume_20", "market_return_5", "market_return_20"
+    ]
+  },
+  "target": {
+    "horizon_sessions": 5,
+    "positive": "strictly positive price return after split and bonus adjustment, excluding cash",
+    "cutoff": "08:30 Asia/Kolkata before next session",
+    "threshold": 0.5
+  },
+  "evaluation": {
+    "unit": "equal-stock mean within date then equal-date mean",
+    "primary": "log_loss minus frequency",
+    "secondary": "log_loss minus momentum",
+    "references": ["frequency", "momentum"],
+    "smoothing": [1, 1],
+    "epsilon": 1e-15,
+    "secondary_metrics": ["brier", "reliability", "ranking", "classification", "attrition"],
+    "bootstrap": {
+      "method": "paired stationary circular",
+      "replicates": 5000, "mean_sessions": 20, "sensitivity": [10, 40],
+      "percentiles": [2.5, 97.5], "seed_prefix": 14000, "batch": 125,
+      "offsets": [0, 1, 2, 3, 4]
+    },
+    "diagnostics": {
+      "regime_lag": 60, "regime_ratio_edges": [0.95, 1.05],
+      "confidence_edges": [0.5, 0.6, 0.7, 1.0], "sparse_below_dates": 20
+    }
+  },
+  "reserved_simulation": {
+    "open_in_phase": 16, "attempts": 1, "seed": 161963,
+    "generator": "generate_market with default factor shares and SIDEWAYS, no switches",
+    "universe": {"ALPHA": "ONE", "BETA": "TWO"},
+    "raw_volume_multiplier": 30,
+    "calendar": "nse-cm-2023-v1/54757+57285+59124",
+    "slicing": "zero-based half-open positions on the synthetic 2023 session clock",
+    "warmup": [0, 59], "fit": [59, 119], "reserved_unused": [119, 139],
+    "evaluate": [139, 244],
+    "fixture": "same books, identities, liquidity rules and close plus 15 minute availability as Phase 9",
+    "rules": [
+      "Use the first 244 sessions. Session 244 is the exclusive stop boundary.",
+      "Purge crossing and late labels and preserve all evaluation forecasts with exclusion reasons.",
+      "Do not train on the reserved calibration block. Freeze once before evaluation.",
+      "Report missing dates and withhold stationary intervals for gaps or fewer than two mean blocks.",
+      "Preserve the outcome even on failure. No replacement seed, threshold tuning or refit."
+    ]
+  },
+  "real_market_training": false,
+  "p4_trading_use": false
+}

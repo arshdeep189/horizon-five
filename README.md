@@ -2,7 +2,9 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 13B.3 · Upstox pilot closed.** The [data decision](docs/upstox-decision.md) keeps Upstox as a private comparison source. The pilot did not establish the price, volume, event history and historical availability required for real training. All reported model comparisons use fictional equities. The 2024–2025 test period remains sealed.
+**Phase 14 · Synthetic uncertainty and protocol freeze.** The [development report](docs/uncertainty.md) compares six forecast variants with two baselines. The [frozen evaluation plan](docs/synthetic-lock.json) reserves one fresh simulation.
+
+**Upstox pilot closed.** The [data decision](docs/upstox-decision.md) keeps Upstox as a private comparison source. The pilot did not establish the price, volume, event history and historical availability required for real training. All reported model comparisons use fictional equities. The 2024–2025 test period remains sealed.
 
 The primary comparison is out-of-sample log loss against a historical-frequency forecast. A simple momentum forecast provides a second benchmark in the full study. A negative or inconclusive result is a valid outcome.
 
@@ -73,6 +75,10 @@ Run `python examples/check_trees.py --save` for a five-way comparison against bo
 ## Check calibration and explain errors
 
 Run `python examples/check_calibration.py --save` offline. A fresh sigmoid uses only the reserved outcomes in its own fold. The [prespecified procedure](docs/calibration-protocol.md) keeps the original forecasts when the fit is unusable. The [results and worked example](docs/calibration.md) cover a shift in outcome frequencies, shared model errors, correlated indicators and feature-group tests. The public workflow still uses synthetic inputs. See the [private data admission checks](docs/readiness.md) before considering real training.
+
+## Check forecast stability
+
+Run `python examples/check_uncertainty.py --save` for a local HTML report and JSON record. Review all four development folds, every fifth scheduled date, confidence and market regime slices, and separate long simulations with known signal changes. The [evidence plan](docs/uncertainty-protocol.md) explains why the 40 scored development dates cannot support a continuous 20-session bootstrap. No credentials or real data are used.
 
 ## Check the private data workflow
 
