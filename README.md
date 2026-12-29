@@ -2,6 +2,8 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
+**Phase 16 · Locked synthetic evaluation.** The [evaluation guide](docs/locked-evaluation.md) explains the one-attempt record, baseline comparisons, uncertainty and model card. CI and the default example use development seed 42. The repository contains no final score.
+
 **Phase 15 · Model reload and P4 development export.** The [inference guide](docs/inference.md) traces a fictional forecast from its last training label through the earliest simulated entry. The replay verifies 120 forecasts across four fold-specific models.
 
 The [development report](docs/uncertainty.md) compares six forecast variants with two baselines. The [frozen evaluation plan](docs/synthetic-lock.json) reserves one fresh simulation.
@@ -85,6 +87,10 @@ Run `python examples/check_uncertainty.py --save` for a local HTML report and JS
 ## Reproduce the synthetic forecasts
 
 Run `python examples/check_inference.py --save` to fit and reload each development model and verify the CSV and Parquet exports. Run the printed `--verify` command to reproduce the saved decisions without refitting. The [P4 development contract](docs/inference.md) separates historical signal time from actual generation time. Real training and final trading research stay blocked.
+
+## Rehearse the frozen evaluation
+
+Run `python examples/check_final.py --rehearse` to test the complete path in temporary storage. This is a development check on fictional data. Use `python examples/check_final.py --report` to verify an existing local result without generating another simulation. Consult the [one-attempt procedure](docs/locked-evaluation.md) before conducting the reserved exercise.
 
 ## Check the private data workflow
 

@@ -114,6 +114,9 @@ jobs:
       - name: Reload four synthetic models and verify the P4 development handoff
         run: python examples/check_inference.py --save
 
+      - name: Rehearse the evaluation on development data only
+        run: python examples/check_final.py --rehearse
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 
