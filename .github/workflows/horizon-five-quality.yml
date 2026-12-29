@@ -111,6 +111,9 @@ jobs:
       - name: Audit synthetic uncertainty and the frozen evaluation plan
         run: python examples/check_uncertainty.py --save
 
+      - name: Reload four synthetic models and verify the P4 development handoff
+        run: python examples/check_inference.py --save
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 

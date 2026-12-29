@@ -1,59 +1,28 @@
 """Offline temporal validation exercise using the synthetic Phase 6–8 pipeline."""
 
-from datetime import date, datetime, timedelta
-
 import numpy as np
 import pandas as pd
 
-from horizon_five.data.adjustments import Book
-from horizon_five.data.calendar import IST, session_close, sessions
-from horizon_five.data.market import generate_market
 from horizon_five.data.universe import WINDOW
-from horizon_five.features import build_features
+from horizon_five.pilot import DAYS, PLANS, development_pilot, receipt
 from horizon_five.targets import build_targets
-from horizon_five.walk_forward import expanding_plan, prepare_fold, stack_features
+from horizon_five.walk_forward import prepare_fold, stack_features
 
 
 def experiment_with_market():
     """Use 59 warm-up dates and 105 signal dates without inspecting market outcomes."""
-    days = sessions(date(2023, 1, 1), date(2023, 12, 31))[: WINDOW - 1 + 105]
-    universe = {"ALPHA": "ONE", "BETA": "TWO"}
-    market = generate_market(len(days), seed=42, universe=universe)
-    stocks = market.bars
-    # Relabel synthetic steps with actual session dates. Keep the generated stock order.
-    stocks.index = stocks.index.set_levels(days, level="date")
-    stocks["volume"] *= 30  # fixed fictional share units for the liquidity test
-    stocks.attrs.update(price_basis="raw", volume_basis="raw")
-    market.benchmark.index = days
-    known = datetime(2023, 1, 1, 12, tzinfo=IST)
-    books = {
-        s: Book("walk-demo", (s,), days[0].date(), days[-1].date(), known, (), True)
-        for s in universe
-    }
-    ids = {s: pd.Series(f"fixture-{s}", index=days, name=s) for s in universe}
-    stamps = {t: session_close(t.date()) + timedelta(minutes=15) for t in days}
-    batches = (
-        build_features(
-            stocks,
-            market.benchmark,
-            day=t.date(),
-            symbols=tuple(universe),
-            identities=ids,
-            books=books,
-            available_at=stamps[t],
-            benchmark_at=stamps[t],
-        )
-        for t in days[WINDOW - 1 :]
-    )
-    x = stack_features(batches)
-    received = pd.Series([stamps[t] for t, _ in stocks.index], index=stocks.index)
+    panel = development_pilot()
+    x = stack_features(panel.history(t.date()).features() for t in DAYS[WINDOW - 1 :])
+    stamps = {t: receipt(t.date()) for t in DAYS}
+    received = pd.Series([stamps[t] for t, _ in panel.bars.index], index=panel.bars.index)
     y = build_targets(
-        stocks, forecasts=x.index, available_at=received, books=books, as_of=stamps[days[-1]]
+        panel.bars,
+        forecasts=x.index,
+        available_at=received,
+        books=panel.books,
+        as_of=stamps[DAYS[-1]],
     )
-    plans = expanding_plan(
-        days[WINDOW - 1].date(), initial=30, calibration=15, evaluation=15, folds=4
-    )
-    return x, y, plans, market.benchmark
+    return x, y, PLANS, panel.benchmark
 
 
 def experiment():

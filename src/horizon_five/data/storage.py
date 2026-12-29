@@ -62,7 +62,7 @@ def _decode(data: bytes, header: str, version_id: str) -> pd.DataFrame:
 
 def _verified_bytes(path: Path, checksum: str) -> bytes:
     if path.is_symlink() or not path.is_file():
-        raise StorageError("Expected a regular Parquet file")
+        raise StorageError("Expected a regular local file")
     data = path.read_bytes()
     if sha256(data).hexdigest() != checksum:
         raise StorageError("File checksum mismatch")

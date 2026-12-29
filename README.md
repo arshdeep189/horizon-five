@@ -2,7 +2,9 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 14 · Synthetic uncertainty and protocol freeze.** The [development report](docs/uncertainty.md) compares six forecast variants with two baselines. The [frozen evaluation plan](docs/synthetic-lock.json) reserves one fresh simulation.
+**Phase 15 · Model reload and P4 development export.** The [inference guide](docs/inference.md) traces a fictional forecast from its last training label through the earliest simulated entry. The replay verifies 120 forecasts across four fold-specific models.
+
+The [development report](docs/uncertainty.md) compares six forecast variants with two baselines. The [frozen evaluation plan](docs/synthetic-lock.json) reserves one fresh simulation.
 
 **Upstox pilot closed.** The [data decision](docs/upstox-decision.md) keeps Upstox as a private comparison source. The pilot did not establish the price, volume, event history and historical availability required for real training. All reported model comparisons use fictional equities. The 2024–2025 test period remains sealed.
 
@@ -79,6 +81,10 @@ Run `python examples/check_calibration.py --save` offline. A fresh sigmoid uses 
 ## Check forecast stability
 
 Run `python examples/check_uncertainty.py --save` for a local HTML report and JSON record. Review all four development folds, every fifth scheduled date, confidence and market regime slices, and separate long simulations with known signal changes. The [evidence plan](docs/uncertainty-protocol.md) explains why the 40 scored development dates cannot support a continuous 20-session bootstrap. No credentials or real data are used.
+
+## Reproduce the synthetic forecasts
+
+Run `python examples/check_inference.py --save` to fit and reload each development model and verify the CSV and Parquet exports. Run the printed `--verify` command to reproduce the saved decisions without refitting. The [P4 development contract](docs/inference.md) separates historical signal time from actual generation time. Real training and final trading research stay blocked.
 
 ## Check the private data workflow
 
