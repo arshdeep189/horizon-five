@@ -117,6 +117,9 @@ jobs:
       - name: Rehearse the evaluation on development data only
         run: python examples/check_final.py --rehearse
 
+      - name: Reconcile synthetic folds and evidence outages
+        run: python examples/check_expansion.py
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 

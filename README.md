@@ -2,11 +2,13 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 16 · Locked synthetic evaluation.** The [evaluation guide](docs/locked-evaluation.md) explains the one-attempt record, baseline comparisons, uncertainty and model card. CI and the default example use development seed 42. The repository contains no final score.
+**Phase 16D.1 · Expanded synthetic schedule.** [The coverage check](docs/expansion-clock.md) follows every requested stock and session through five chronological folds. It uses constant 0.5 test inputs to verify accounting and simulated outages. No performance comparison runs in this step.
+
+**Phase 16 · Completed synthetic evaluation.** On one simulated path with no planted effect, the frozen logistic model had higher log loss than frequency and momentum. The [audit](docs/phase-16c-audit.md) records the result and limitations. The [evaluation guide](docs/locked-evaluation.md) explains the preserved local receipt. CI uses the rehearsal only.
 
 **Phase 15 · Model reload and P4 development export.** The [inference guide](docs/inference.md) traces a fictional forecast from its last training label through the earliest simulated entry. The replay verifies 120 forecasts across four fold-specific models.
 
-The [development report](docs/uncertainty.md) compares six forecast variants with two baselines. The [frozen evaluation plan](docs/synthetic-lock.json) reserves one fresh simulation.
+The [development report](docs/uncertainty.md) compares six forecast variants with two baselines. The [frozen evaluation plan](docs/synthetic-lock.json) describes the completed single simulation. The [expansion proposal](docs/synthetic-expansion-plan.md) covers a separate development study.
 
 **Upstox pilot closed.** The [data decision](docs/upstox-decision.md) keeps Upstox as a private comparison source. The pilot did not establish the price, volume, event history and historical availability required for real training. All reported model comparisons use fictional equities. The 2024–2025 test period remains sealed.
 
