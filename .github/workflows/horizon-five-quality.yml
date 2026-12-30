@@ -123,6 +123,9 @@ jobs:
       - name: Check batched synthetic features and chronological logistic fits
         run: python examples/check_matrix.py
 
+      - name: Verify paired study settings and engineering paths on seed 42
+        run: python examples/check_paired.py
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 

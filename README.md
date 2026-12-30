@@ -2,6 +2,8 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
+**Phase 16E.1 · Paired signal controls.** [The study protocol](docs/paired-controls.md) fixes the scenarios and comparisons before the 20-seed run. The offline check uses engineering seed 42 to test the simulator. It produces no model results.
+
 **Phase 16D.2 · Faster synthetic features.** The [matrix benchmark](docs/expansion-matrix.md) checks 11 trailing features against QuantLens and verifies five chronological logistic fits on a single engineering simulation. The multi-seed study is still pending.
 
 **Phase 16D.1 · Expanded synthetic schedule.** [The coverage check](docs/expansion-clock.md) follows every requested stock and session through five chronological folds. It uses constant 0.5 test inputs to verify accounting and simulated outages. No performance comparison runs in this step.

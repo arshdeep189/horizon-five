@@ -1,0 +1,258 @@
+{
+  "version": "horizon-five/paired-development/v1",
+  "scope": "synthetic development only",
+  "engineering_seed_excluded": 42,
+  "seeds": [
+    160001,
+    160002,
+    160003,
+    160004,
+    160005,
+    160006,
+    160007,
+    160008,
+    160009,
+    160010,
+    160011,
+    160012,
+    160013,
+    160014,
+    160015,
+    160016,
+    160017,
+    160018,
+    160019,
+    160020
+  ],
+  "clock": "horizon-five/synthetic-business-days/v1/2500",
+  "policy": "horizon-five/synthetic-native-12/v1",
+  "first_signal": 59,
+  "target": {
+    "sessions": 5,
+    "positive": "strict increase between native closes",
+    "cutoff": "08:30 Asia/Kolkata before next session",
+    "receipt": "15 minutes after synthetic close",
+    "purge": "require endpoint before exclusive role stop and receipt by its cutoff"
+  },
+  "folds_half_open": [
+    {
+      "fit": [
+        59,
+        1300
+      ],
+      "calibration": [
+        1300,
+        1500
+      ],
+      "evaluation": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "fit": [
+        59,
+        1500
+      ],
+      "calibration": [
+        1500,
+        1700
+      ],
+      "evaluation": [
+        1700,
+        1900
+      ]
+    },
+    {
+      "fit": [
+        59,
+        1700
+      ],
+      "calibration": [
+        1700,
+        1900
+      ],
+      "evaluation": [
+        1900,
+        2100
+      ]
+    },
+    {
+      "fit": [
+        59,
+        1900
+      ],
+      "calibration": [
+        1900,
+        2100
+      ],
+      "evaluation": [
+        2100,
+        2300
+      ]
+    },
+    {
+      "fit": [
+        59,
+        2100
+      ],
+      "calibration": [
+        2100,
+        2300
+      ],
+      "evaluation": [
+        2300,
+        2500
+      ]
+    }
+  ],
+  "market": {
+    "universe": {
+      "S01_A": "S01",
+      "S01_B": "S01",
+      "S02_A": "S02",
+      "S02_B": "S02",
+      "S03_A": "S03",
+      "S03_B": "S03",
+      "S04_A": "S04",
+      "S04_B": "S04",
+      "S05_A": "S05",
+      "S05_B": "S05",
+      "S06_A": "S06",
+      "S06_B": "S06"
+    },
+    "regime": {
+      "drift": 0.0,
+      "volatility": 0.015
+    },
+    "variance_shares": {
+      "market": 0.36,
+      "sector": 0.25,
+      "company": 0.39
+    },
+    "matched": "same shocks, native shares and MARKET within seed, no turnover screen",
+    "volume_strictly_above": 100000,
+    "opening_log_gap": "+delta if high volume five sessions earlier, else -delta",
+    "first_changed_open": 1501,
+    "scenarios": [
+      {
+        "name": "null",
+        "initial": 0.0,
+        "subsequent": 0.0,
+        "folds": 5,
+        "fit_source": "null"
+      },
+      {
+        "name": "weak",
+        "initial": 0.0015,
+        "subsequent": 0.0015,
+        "folds": 5,
+        "fit_source": "weak"
+      },
+      {
+        "name": "strong",
+        "initial": 0.006,
+        "subsequent": 0.006,
+        "folds": 5,
+        "fit_source": "strong"
+      },
+      {
+        "name": "disappearance",
+        "initial": 0.006,
+        "subsequent": 0.0,
+        "folds": 1,
+        "fit_source": "strong"
+      },
+      {
+        "name": "reversal",
+        "initial": 0.006,
+        "subsequent": -0.006,
+        "folds": 1,
+        "fit_source": "strong"
+      }
+    ],
+    "switch_comparison": "hold strong fold 1 fits fixed, compare same positions 1500..1694"
+  },
+  "models": {
+    "required": [
+      "frequency",
+      "momentum",
+      "half",
+      "logistic",
+      "count_logistic"
+    ],
+    "feature_schema": "horizon-five/synthetic-11/v1",
+    "logistic": [
+      "log_return_1",
+      "log_return_5",
+      "log_return_20",
+      "lag_return_1",
+      "sma_distance_20",
+      "rsi_centered_14",
+      "volatility_20",
+      "atr_ratio_14",
+      "relative_volume_20",
+      "market_return_5",
+      "market_return_20"
+    ],
+    "count_logistic": [
+      "high_volume_count_5"
+    ],
+    "count_window": "native volume, t-4 through t inclusive",
+    "both_logistic": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "penalty": "l2",
+      "max_iter": 1000,
+      "tol": 1e-08,
+      "random_state": 42,
+      "class_weight": null
+    },
+    "preprocessing": "independent StandardScaler fit on mature training rows each fold",
+    "output": "raw probabilities, unused calibration block, class 1 at p >= 0.50",
+    "frequency": "(training positives + 1) / (training rows + 2)",
+    "momentum": "same smoothing by log_return_5 > 0, pooled fallback if absent",
+    "half": 0.5,
+    "analytic_check": "constant cases only, count probability for diagnostics only"
+  },
+  "evidence": {
+    "loss": "natural log loss",
+    "clip": 1e-15,
+    "weight": "equal stocks within date, equal scored dates per path, equal seeds",
+    "difference": "logistic minus frequency",
+    "primary": "mean of paired strong difference minus null difference",
+    "also_report": "strong difference and both component losses by seed",
+    "summary": "all seed rows, mean, median, sample SD, strict negative wins and ties",
+    "bootstrap": {
+      "unit": "paired seed record in ascending seed order",
+      "method": "PCG64 uniform with replacement, means, linear percentile",
+      "draws": 5000,
+      "seed": 160700,
+      "quantiles": [
+        0.025,
+        0.975
+      ],
+      "decision": "negative improves relative loss, positive worsens, zero included inconclusive"
+    },
+    "secondary": [
+      "weak",
+      "momentum",
+      "half",
+      "count recovery",
+      "switch minus strong fold 1",
+      "Brier",
+      "classification",
+      "average precision",
+      "ROC AUC",
+      "reliability",
+      "confidence contributions",
+      "stock and sector slices"
+    ]
+  },
+  "integrity": {
+    "forecast_order": "persist each evaluation forecast grid before joining its labels",
+    "require": "all scheduled seeds, cases, fits, models, keys, dates and mature labels",
+    "failure": "retain diagnostics, mark incomplete, suppress primary aggregate and interval",
+    "forbidden": "replacement seeds, result-based selection, filling missing scores"
+  }
+}
