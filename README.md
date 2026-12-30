@@ -2,6 +2,8 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
+**Phase 16D.2 · Faster synthetic features.** The [matrix benchmark](docs/expansion-matrix.md) checks 11 trailing features against QuantLens and verifies five chronological logistic fits on a single engineering simulation. The multi-seed study is still pending.
+
 **Phase 16D.1 · Expanded synthetic schedule.** [The coverage check](docs/expansion-clock.md) follows every requested stock and session through five chronological folds. It uses constant 0.5 test inputs to verify accounting and simulated outages. No performance comparison runs in this step.
 
 **Phase 16 · Completed synthetic evaluation.** On one simulated path with no planted effect, the frozen logistic model had higher log loss than frequency and momentum. The [audit](docs/phase-16c-audit.md) records the result and limitations. The [evaluation guide](docs/locked-evaluation.md) explains the preserved local receipt. CI uses the rehearsal only.

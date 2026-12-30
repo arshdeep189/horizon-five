@@ -120,6 +120,9 @@ jobs:
       - name: Reconcile synthetic folds and evidence outages
         run: python examples/check_expansion.py
 
+      - name: Check batched synthetic features and chronological logistic fits
+        run: python examples/check_matrix.py
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 
