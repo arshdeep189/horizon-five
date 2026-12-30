@@ -1,0 +1,359 @@
+{
+  "schema": "horizon-five/nested-development/v1",
+  "source_revision": "7effde0ee67881b15e1dfee53f12b78360d9d646",
+  "inherits_clock_generator_and_target": "84a9e624c8eefbcda3cda16bfac03b985b7ab68e8d339d56eaa79c7bf1d36edb",
+  "scope": "synthetic development after observing Phase 16E",
+  "engineering_only": 42,
+  "seeds_in_order": [
+    161001,
+    161002,
+    161003,
+    161004,
+    161005,
+    161006,
+    161007,
+    161008,
+    161009,
+    161010,
+    161011,
+    161012,
+    161013,
+    161014,
+    161015,
+    161016,
+    161017,
+    161018,
+    161019,
+    161020
+  ],
+  "cases": {
+    "null": 0.0,
+    "weak": 0.0015,
+    "strong": 0.006
+  },
+  "pairing": "same shocks within each seed, select separately per case and outer fold",
+  "folds": [
+    {
+      "fold": 1,
+      "outer_training": [
+        59,
+        1300
+      ],
+      "inner_validation": [
+        [
+          900,
+          1100
+        ],
+        [
+          1100,
+          1300
+        ]
+      ],
+      "reserved_calibration": [
+        1300,
+        1500
+      ],
+      "outer_evaluation": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "fold": 2,
+      "outer_training": [
+        59,
+        1500
+      ],
+      "inner_validation": [
+        [
+          1100,
+          1300
+        ],
+        [
+          1300,
+          1500
+        ]
+      ],
+      "reserved_calibration": [
+        1500,
+        1700
+      ],
+      "outer_evaluation": [
+        1700,
+        1900
+      ]
+    },
+    {
+      "fold": 3,
+      "outer_training": [
+        59,
+        1700
+      ],
+      "inner_validation": [
+        [
+          1300,
+          1500
+        ],
+        [
+          1500,
+          1700
+        ]
+      ],
+      "reserved_calibration": [
+        1700,
+        1900
+      ],
+      "outer_evaluation": [
+        1900,
+        2100
+      ]
+    },
+    {
+      "fold": 4,
+      "outer_training": [
+        59,
+        1900
+      ],
+      "inner_validation": [
+        [
+          1500,
+          1700
+        ],
+        [
+          1700,
+          1900
+        ]
+      ],
+      "reserved_calibration": [
+        1900,
+        2100
+      ],
+      "outer_evaluation": [
+        2100,
+        2300
+      ]
+    },
+    {
+      "fold": 5,
+      "outer_training": [
+        59,
+        2100
+      ],
+      "inner_validation": [
+        [
+          1700,
+          1900
+        ],
+        [
+          1900,
+          2100
+        ]
+      ],
+      "reserved_calibration": [
+        2100,
+        2300
+      ],
+      "outer_evaluation": [
+        2300,
+        2500
+      ]
+    }
+  ],
+  "purge": 5,
+  "boundaries": "half-open, endpoints strictly before stop and available by its cutoff",
+  "feature_order": [
+    "log_return_1",
+    "log_return_5",
+    "log_return_20",
+    "lag_return_1",
+    "sma_distance_20",
+    "rsi_centered_14",
+    "volatility_20",
+    "atr_ratio_14",
+    "relative_volume_20",
+    "market_return_5",
+    "market_return_20"
+  ],
+  "menu_in_tie_order": [
+    {
+      "name": "reference",
+      "family": "logistic",
+      "settings": {
+        "C": 1,
+        "solver": "lbfgs",
+        "penalty": "l2",
+        "max_iter": 1000,
+        "tol": 1e-08,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "features": "all",
+      "recent_positions_before_purge": null
+    },
+    {
+      "name": "lr_c_0.0001",
+      "family": "logistic",
+      "settings": {
+        "C": 0.0001,
+        "solver": "lbfgs",
+        "penalty": "l2",
+        "max_iter": 1000,
+        "tol": 1e-08,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "features": "all",
+      "recent_positions_before_purge": null
+    },
+    {
+      "name": "lr_c_0.001",
+      "family": "logistic",
+      "settings": {
+        "C": 0.001,
+        "solver": "lbfgs",
+        "penalty": "l2",
+        "max_iter": 1000,
+        "tol": 1e-08,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "features": "all",
+      "recent_positions_before_purge": null
+    },
+    {
+      "name": "volume_only",
+      "family": "logistic",
+      "settings": {
+        "C": 1,
+        "solver": "lbfgs",
+        "penalty": "l2",
+        "max_iter": 1000,
+        "tol": 1e-08,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "features": [
+        "relative_volume_20"
+      ],
+      "recent_positions_before_purge": null
+    },
+    {
+      "name": "without_volume",
+      "family": "logistic",
+      "settings": {
+        "C": 1,
+        "solver": "lbfgs",
+        "penalty": "l2",
+        "max_iter": 1000,
+        "tol": 1e-08,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "features": [
+        "log_return_1",
+        "log_return_5",
+        "log_return_20",
+        "lag_return_1",
+        "sma_distance_20",
+        "rsi_centered_14",
+        "volatility_20",
+        "atr_ratio_14",
+        "market_return_5",
+        "market_return_20"
+      ],
+      "recent_positions_before_purge": null
+    },
+    {
+      "name": "recent_500",
+      "family": "logistic",
+      "settings": {
+        "C": 1,
+        "solver": "lbfgs",
+        "penalty": "l2",
+        "max_iter": 1000,
+        "tol": 1e-08,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "features": "all",
+      "recent_positions_before_purge": 500
+    },
+    {
+      "name": "forest_2",
+      "family": "forest",
+      "settings": {
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_depth": 2,
+        "n_estimators": 128,
+        "criterion": "gini",
+        "bootstrap": true,
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "oob_score": false
+      },
+      "features": "all",
+      "recent_positions_before_purge": null
+    },
+    {
+      "name": "boost_1",
+      "family": "boosting",
+      "settings": {
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_depth": 1,
+        "n_estimators": 60,
+        "learning_rate": 0.05,
+        "min_child_weight": 2,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "device": "cpu",
+        "tree_method": "hist",
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0
+      },
+      "features": "all",
+      "recent_positions_before_purge": null
+    }
+  ],
+  "inputs": "logistic StandardScaler on each fit only, raw trees, no count or scenario",
+  "selection": {
+    "loss": "natural log loss, equal stocks per date, equal dates across both windows",
+    "clip": 1e-15,
+    "tolerance": 0.0001,
+    "winner": "first candidate within tolerance of unrounded global minimum",
+    "calibration": "reserved and unused",
+    "refit": "all eight on outer training, selector copies its chosen column",
+    "benchmark": "expanding mature training positives plus one over rows plus two",
+    "class_threshold": 0.5
+  },
+  "budget": {
+    "inner_fits_per_decision": 16,
+    "outer_fits_per_decision": 8,
+    "decisions": 300,
+    "stop": "fixed menu and complete scheduled folds, no extensions or early stopping"
+  },
+  "report": {
+    "primary": "weak case selected policy minus reference log loss, mean across seeds",
+    "unit": "equal stocks per date, dates per path, then whole paired seed records",
+    "interval": {
+      "draws": 5000,
+      "rng": 161700,
+      "method": "PCG64 uniform replacement, paired seed means, linear percentiles",
+      "quantiles": [
+        0.025,
+        0.975
+      ],
+      "rule": "below zero favors selection, above favors reference, touch inconclusive"
+    },
+    "secondary": [
+      "selected minus frequency and reference in all cases",
+      "fixed candidate losses against reference, Brier scores, choice counts",
+      "per-seed differences, negative counts, ties, mean, median and sample SD"
+    ],
+    "failure": "retain audit, no substitution, withhold study aggregate and interval",
+    "invalid": "missing keys, chronology error, failed fit, nonconvergence or bad forecast"
+  }
+}

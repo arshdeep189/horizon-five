@@ -129,6 +129,9 @@ jobs:
       - name: Rehearse forecast persistence and scoring on the engineering seed
         run: python examples/run_paired.py --rehearse
 
+      - name: Check the nested selection protocol and first engineering fold
+        run: python examples/check_selection.py
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 
