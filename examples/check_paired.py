@@ -8,7 +8,6 @@ import pandas as pd
 from numpy.lib.stride_tricks import sliding_window_view
 
 from horizon_five.data.controls import HORIZON, REFERENCE_VOLUME, reference_probability
-from horizon_five.data.market import SyntheticMarket
 from horizon_five.expansion.clock import FIRST, SYMBOLS
 from horizon_five.expansion.matrix import build_matrix
 from horizon_five.expansion.panel import prepare_panel
@@ -20,39 +19,12 @@ from horizon_five.expansion.protocol import (
     SCENARIOS,
     SEEDS,
     SWITCH,
-    Scenario,
     verify_protocol,
 )
-from horizon_five.expansion.scenarios import count_feature, engineering_markets
+from horizon_five.expansion.scenarios import check_gaps, count_feature, engineering_markets
 from horizon_five.features import FEATURES
 
 PLAN = Path(__file__).resolve().parents[1] / "docs" / "paired-protocol.json"
-TOL = 1e-12
-
-
-def check_gaps(base: SyntheticMarket, path: SyntheticMarket, case: Scenario) -> None:
-    """Recover the imposed gap from actual opening prices and prior closes."""
-    pd.testing.assert_series_equal(path.benchmark, base.benchmark, check_exact=True)
-    pd.testing.assert_series_equal(path.bars.volume, base.bars.volume, check_exact=True)
-    width = len(SYMBOLS)
-
-    def gaps(market: SyntheticMarket) -> np.ndarray:
-        opens = market.bars.open.to_numpy().reshape(-1, width)
-        closes = market.bars.close.to_numpy().reshape(-1, width)
-        return np.log(opens[1:] / closes[:-1])
-
-    positions = np.arange(1, CLOCK.size)
-    expected = np.zeros((len(positions), width))
-    t = positions[positions >= HORIZON]
-    volume = base.bars.volume.to_numpy().reshape(-1, width)
-    signs = np.where(volume[t - HORIZON] > REFERENCE_VOLUME, 1, -1)
-    delta = np.where(t < SWITCH, case.initial, case.subsequent)
-    expected[t - 1] = signs * delta[:, None]
-    np.testing.assert_allclose(gaps(path) - gaps(base), expected, atol=TOL, rtol=0)
-    for name in ("high", "low", "close"):
-        np.testing.assert_allclose(
-            path.bars[name] / path.bars.open, base.bars[name] / base.bars.open, atol=TOL, rtol=0
-        )
 
 
 def main() -> None:
