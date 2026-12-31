@@ -40,8 +40,8 @@ jobs:
       - name: Lint and check formatting
         if: matrix.install == 'editable'
         run: |
-          python -m ruff check src tests examples
-          python -m ruff format --check src tests examples
+          python -m ruff check src tests examples streamlit_app.py
+          python -m ruff format --check src tests examples streamlit_app.py
 
       - name: Build and install the wheel with runtime dependencies
         if: matrix.install == 'wheel'
