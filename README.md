@@ -2,7 +2,9 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
-**Phase 16F.1 · Nested model selection.** [The selection protocol](docs/nested-selection.md) asks whether choosing among eight candidates on earlier data improves on fixed logistic regression under a weak synthetic signal. The engineering rehearsal verifies the splits and choices. The new study has no outer results yet.
+**Phase 16F.2 · Did model selection help?** On weak synthetic signals, the selector beat fixed logistic regression on 13 of 20 paths. Larger losses on the other seven left the mean log-loss difference at +0.000150, with a 95% interval of [−0.001060, +0.001610]. The comparison was inconclusive. Selection beat historical frequency on only 5 of 20 weak paths. [See all results](docs/selection-results.md) or [verify the run](docs/selection-run.md).
+
+**Phase 16F.1 · Nested model selection.** The [selection protocol](docs/nested-selection.md) fixed the eight candidates, two earlier validation windows, tie rule and primary comparison before the new synthetic study.
 
 **Phase 16E.2 · How much signal did the model recover?** In 20 paired synthetic markets the original logistic model beat historical frequency in 2 null, 3 weak and 18 strong cases. Its mean log-loss difference improved by 0.003612 from null to strong. The count model had access to the designed predictor. It learned the rule more closely and suffered a larger loss when the rule reversed. [Read the results](docs/paired-results.md) or [reproduce the study](docs/paired-run.md).
 

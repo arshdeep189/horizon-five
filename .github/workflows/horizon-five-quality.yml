@@ -132,6 +132,9 @@ jobs:
       - name: Check the nested selection protocol and first engineering fold
         run: python examples/check_selection.py
 
+      - name: Rehearse selection, outer forecast persistence and audit on seed 42
+        run: python examples/run_selection.py --rehearse
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 
