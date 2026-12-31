@@ -2,6 +2,8 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
+**Phase 16G.2 · Keep the raw probabilities.** Across 20 weak synthetic paths the sigmoid policy changed average log loss by +0.001507 versus the original logistic model. The registered 95% interval [−0.000199, +0.003372] includes zero. Historical frequency had the lowest mean loss in both the null and weak cases. We retain the raw scores for development and make no claim that they are calibrated for NSE equities. [Results](docs/recalibration-results.md) · [Interpretation and replay](docs/recalibration-run.md)
+
 **Phase 16G.1 · Can we trust the probabilities?** The [calibration rehearsal](docs/recalibration.md) keeps the original logistic model fixed and checks a sigmoid fitted on a separate, earlier block. Run `python examples/check_recalibration.py` for the engineering check. Its counts describe how often the mapping was usable. The [new study protocol](docs/recalibration-protocol.json) defines how to test whether it helps.
 
 **Phase 16F.2 · Did model selection help?** On weak synthetic signals, the selector beat fixed logistic regression on 13 of 20 paths. Larger losses on the other seven left the mean log-loss difference at +0.000150, with a 95% interval of [−0.001060, +0.001610]. The comparison was inconclusive. Selection beat historical frequency on only 5 of 20 weak paths. [See all results](docs/selection-results.md) or [verify the run](docs/selection-run.md).

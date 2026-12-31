@@ -138,6 +138,9 @@ jobs:
       - name: Verify chronological sigmoid fits and fallbacks on synthetic seed 42
         run: python examples/check_recalibration.py
 
+      - name: Rehearse calibration evidence storage and replay on seed 42
+        run: python examples/run_recalibration.py --rehearse
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 
