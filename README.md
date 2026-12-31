@@ -2,6 +2,8 @@
 
 Can price, volume and market information available after a completed session improve the estimated probability of a positive price return over the next five sessions for selected NSE equities?
 
+**Phase 16G.1 · Can we trust the probabilities?** The [calibration rehearsal](docs/recalibration.md) keeps the original logistic model fixed and checks a sigmoid fitted on a separate, earlier block. Run `python examples/check_recalibration.py` for the engineering check. Its counts describe how often the mapping was usable. The [new study protocol](docs/recalibration-protocol.json) defines how to test whether it helps.
+
 **Phase 16F.2 · Did model selection help?** On weak synthetic signals, the selector beat fixed logistic regression on 13 of 20 paths. Larger losses on the other seven left the mean log-loss difference at +0.000150, with a 95% interval of [−0.001060, +0.001610]. The comparison was inconclusive. Selection beat historical frequency on only 5 of 20 weak paths. [See all results](docs/selection-results.md) or [verify the run](docs/selection-run.md).
 
 **Phase 16F.1 · Nested model selection.** The [selection protocol](docs/nested-selection.md) fixed the eight candidates, two earlier validation windows, tie rule and primary comparison before the new synthetic study.

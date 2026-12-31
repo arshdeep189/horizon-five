@@ -135,6 +135,9 @@ jobs:
       - name: Rehearse selection, outer forecast persistence and audit on seed 42
         run: python examples/run_selection.py --rehearse
 
+      - name: Verify chronological sigmoid fits and fallbacks on synthetic seed 42
+        run: python examples/check_recalibration.py
+
       - name: Check price and volume diagnostics using fictional bars
         run: python examples/check_real_data.py
 

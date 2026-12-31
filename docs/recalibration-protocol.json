@@ -1,0 +1,189 @@
+{
+  "schema": "horizon-five/recalibration-development/v1",
+  "source_revision": "e9eedee74a55ca26dbb406836df20d2852b8a11e",
+  "scope": "synthetic development after Phase 16F, no real or locked evaluations",
+  "inherits_clock_generator_and_target": "84a9e624c8eefbcda3cda16bfac03b985b7ab68e8d339d56eaa79c7bf1d36edb",
+  "engineering_only": 42,
+  "seeds_in_order": [
+    162001,
+    162002,
+    162003,
+    162004,
+    162005,
+    162006,
+    162007,
+    162008,
+    162009,
+    162010,
+    162011,
+    162012,
+    162013,
+    162014,
+    162015,
+    162016,
+    162017,
+    162018,
+    162019,
+    162020
+  ],
+  "matched_constant_effects": {
+    "null": 0.0,
+    "weak": 0.0015,
+    "strong": 0.006
+  },
+  "folds_half_open": [
+    {
+      "fit": [
+        59,
+        1300
+      ],
+      "calibration": [
+        1300,
+        1500
+      ],
+      "evaluation": [
+        1500,
+        1700
+      ]
+    },
+    {
+      "fit": [
+        59,
+        1500
+      ],
+      "calibration": [
+        1500,
+        1700
+      ],
+      "evaluation": [
+        1700,
+        1900
+      ]
+    },
+    {
+      "fit": [
+        59,
+        1700
+      ],
+      "calibration": [
+        1700,
+        1900
+      ],
+      "evaluation": [
+        1900,
+        2100
+      ]
+    },
+    {
+      "fit": [
+        59,
+        1900
+      ],
+      "calibration": [
+        1900,
+        2100
+      ],
+      "evaluation": [
+        2100,
+        2300
+      ]
+    },
+    {
+      "fit": [
+        59,
+        2100
+      ],
+      "calibration": [
+        2100,
+        2300
+      ],
+      "evaluation": [
+        2300,
+        2500
+      ]
+    }
+  ],
+  "purge_each_role": 5,
+  "base": {
+    "columns": [
+      "log_return_1",
+      "log_return_5",
+      "log_return_20",
+      "lag_return_1",
+      "sma_distance_20",
+      "rsi_centered_14",
+      "volatility_20",
+      "atr_ratio_14",
+      "relative_volume_20",
+      "market_return_5",
+      "market_return_20"
+    ],
+    "scaler": "StandardScaler on mature training rows only",
+    "fixed_logistic": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "penalty": "l2",
+      "max_iter": 1000,
+      "tol": 1e-08,
+      "random_state": 42,
+      "class_weight": null
+    },
+    "frequency": "(training positives + 1) / (training rows + 2)",
+    "reuse": "one base fit scores calibration and evaluation, no refit or selection"
+  },
+  "policy": {
+    "input": "intercept plus slope times log odds of clipped raw probability",
+    "input_clip": 1e-06,
+    "sigmoid": {
+      "C": 1.0,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "tol": 1e-09,
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "fit": "one unweighted pooled fit per fold on mature calibration rows only",
+    "identity_fallback": [
+      "SINGLE_CLASS",
+      "CONSTANT",
+      "NONPOSITIVE_SLOPE",
+      "NOT_CONVERGED"
+    ],
+    "comparison": "retain every fallback and every raw forecast",
+    "order": "save forecasts before labels in each block, freeze map before evaluation"
+  },
+  "analysis": {
+    "primary": "weak case mean paired policy minus raw natural log loss",
+    "clip_loss_only": 1e-15,
+    "weight": "equal stocks per date, dates per path, then complete seeds",
+    "interval": {
+      "unit": "20 entire seed differences, ascending order, sample with replacement",
+      "draws": 5000,
+      "rng": "PCG64",
+      "seed": 162700,
+      "linear_quantiles": [
+        0.025,
+        0.975
+      ],
+      "rule": "negative favors policy, positive favors raw, touching zero inconclusive"
+    },
+    "minimum_mean_gain_exclusive": 0.0001,
+    "preference": "policy only if upper bound < 0 and mean < -minimum gain, else raw",
+    "secondary": [
+      "raw, policy, frequency log loss and Brier across all three cases",
+      "all path differences, wins, ties, mean, median and sample standard deviation",
+      "mapping coefficients and status counts including exact identity fallbacks",
+      "raw and policy joint diagnostic intercept and slope per path, report unavailable",
+      "reliability on common evaluation rows, diagnostic only"
+    ],
+    "bin_edges": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "failure": "withhold aggregate on incomplete evidence, no substitution or retuning"
+  }
+}

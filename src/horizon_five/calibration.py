@@ -14,8 +14,11 @@ CLIP = 1e-6
 SETTINGS = dict(C=1.0, penalty="l2", solver="lbfgs", tol=1e-9, max_iter=1000, random_state=42)
 
 
+FALLBACKS = ("SINGLE_CLASS", "CONSTANT", "NONPOSITIVE_SLOPE", "NOT_CONVERGED")
+
+
 def _logit(p: pd.Series) -> np.ndarray:
-    _keys(p.index)
+    """The caller validates keys against its own calendar before using this kernel."""
     if p.empty or p.dtype.kind not in "fiu" or p.isna().any() or not p.between(0, 1).all():
         raise ValueError("Require complete probabilities in [0, 1]")
     safe = np.clip(p.to_numpy(dtype=float), CLIP, 1 - CLIP)
@@ -32,8 +35,13 @@ class Sigmoid:
 
     def transform(self, p: pd.Series) -> pd.Series:
         """Apply a frozen mapping without reading any evaluation outcomes."""
+        _keys(p.index)
+        return self._apply(p)
+
+    def _apply(self, p: pd.Series) -> pd.Series:
+        """Apply to probabilities on an already validated session grid."""
         values = _logit(p)
-        if self.status in {"SINGLE_CLASS", "CONSTANT", "NONPOSITIVE_SLOPE", "NOT_CONVERGED"}:
+        if self.status in FALLBACKS:
             return p.copy()
         if (
             self.status != "FITTED"
@@ -49,6 +57,12 @@ class Sigmoid:
 
 def fit_sigmoid(p: pd.Series, y: pd.Series) -> Sigmoid:
     """Fit on a single purged calibration block. No threshold or model search."""
+    _keys(p.index)
+    return _fit_aligned(p, y)
+
+
+def _fit_aligned(p: pd.Series, y: pd.Series) -> Sigmoid:
+    """Shared numerical fit after the caller has validated the session grid."""
     logits = _logit(p)
     if not p.index.equals(y.index) or not y.isin([0, 1]).all():
         raise ValueError("Require aligned mature calibration labels")
