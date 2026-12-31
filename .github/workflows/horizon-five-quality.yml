@@ -147,6 +147,9 @@ jobs:
       - name: Compare fictional monthly issuer statistics
         run: python examples/check_issuer.py
 
+      - name: Check pilot coverage and reference gaps with fictional values
+        run: python examples/check_market_review.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |
