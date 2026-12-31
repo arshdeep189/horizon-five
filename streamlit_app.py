@@ -254,23 +254,28 @@ def main() -> None:
     header()
     workspace = st.segmented_control(
         "Workspace",
-        ("Prediction replay", "Forecast comparison"),
+        ("Prediction replay", "Explain forecast", "Forecast comparison"),
         default="Prediction replay",
         required=True,
         key="workspace",
         label_visibility="collapsed",
     )
-    replaying = workspace == "Prediction replay"
-    summary = (
-        "Explore a historical forecast for a fictional stock, then reveal what happened."
-        if replaying
-        else "How well do models predict a positive five-session return on fictional stocks?"
-    )
+    summary = {
+        "Prediction replay": (
+            "Explore a historical forecast for a fictional stock, then reveal what happened."
+        ),
+        "Explain forecast": (
+            "See how the 11 inputs raised or lowered this five-session probability estimate."
+        ),
+        "Forecast comparison": (
+            "How well do models predict a positive five-session return on fictional stocks?"
+        ),
+    }[workspace]
     st.html(f'<div class="hf intro"><h1>{workspace}</h1><div>{summary}</div></div>')
-    if replaying:
-        render_replay(ROOT / "docs")
-    else:
+    if workspace == "Forecast comparison":
         comparison()
+    else:
+        render_replay(ROOT / "docs", explaining=workspace == "Explain forecast")
     st.caption("Horizon Five   /   Synthetic development studies only. No live NSE forecasts.")
 
 

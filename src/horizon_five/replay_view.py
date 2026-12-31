@@ -7,6 +7,7 @@ from pathlib import Path
 import plotly.graph_objects as go
 import streamlit as st
 
+from horizon_five.contribution_view import render_explanation
 from horizon_five.replay import STOCKS, WINDOWS, Frame, Price, project, read_release, schedule
 
 TEAL = "#087f75"
@@ -75,7 +76,7 @@ def _step(target: str) -> None:
     _reset()
 
 
-def _filters(data: dict) -> tuple[str, date, int]:
+def _filters(data: dict, *, explaining: bool) -> tuple[str, date, int | str]:
     with st.container(key="filters"):
         left, middle, right = st.columns([1, 1.3, 1], vertical_alignment="bottom")
         symbol = left.segmented_control(
@@ -118,6 +119,16 @@ def _filters(data: dict) -> tuple[str, date, int]:
                 on_click=_step,
                 args=(dates[min(len(dates) - 1, i + 1)],),
             )
+        if explaining:
+            breakdown = right.segmented_control(
+                "Breakdown",
+                ("Features", "Groups"),
+                default="Features",
+                required=True,
+                width="stretch",
+                key="breakdown",
+            )
+            return symbol, date.fromisoformat(stamp), breakdown
         window = right.segmented_control(
             "Chart sessions", WINDOWS, default=60, required=True, width="stretch", key="window"
         )
@@ -254,14 +265,18 @@ def _details(frame: Frame) -> None:
         )
 
 
-def render_replay(docs: Path) -> None:
+def render_replay(docs: Path, *, explaining: bool = False) -> None:
     """The selected symbol and date own the reveal state within the visitor's session."""
     try:
         data = read_release(docs)
     except (OSError, ValueError):
         st.error("Replay unavailable. Restore the reviewed synthetic forecast file from Git.")
         return
-    symbol, day, window = _filters(data)
+    symbol, day, window = _filters(data, explaining=explaining)
+    if isinstance(window, str):
+        signal = next(s for s in schedule(data, symbol) if s.day == day)
+        render_explanation(docs, symbol, signal, data["models"][signal.fold - 1], window)
+        return
     show = st.session_state.get("show_outcome", False)
     frame = project(data, symbol, day, window=window, reveal=show)
     _prediction(frame)

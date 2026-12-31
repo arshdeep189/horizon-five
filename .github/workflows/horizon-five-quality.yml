@@ -153,6 +153,9 @@ jobs:
       - name: Reproduce the 120 synthetic dashboard forecasts
         run: python examples/check_replay.py
 
+      - name: Verify the 11 contributions for every synthetic forecast
+        run: python examples/check_explanations.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |

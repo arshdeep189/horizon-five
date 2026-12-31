@@ -184,3 +184,40 @@
   .hf.outcome {gap:4px;}
   .hf .anchor,.hf .anchor strong,.hf.outcome {font-size:13px;}
 }
+
+/* Each bar starts at zero and uses the largest displayed magnitude as its scale. */
+.hf .scorelines {display:grid;gap:11px;margin:24px 0;font-size:15px;}
+.hf .scorelines b {font-weight:600;}
+.hf .scorelines .line:nth-child(2) b {color:#81efda;}
+.hf .scorelines .line:nth-child(3) b {color:#c6bbff;}
+.hf .scorelines .line:last-child {padding-top:10px;border-top:1px solid #ffffff30;}
+.hf .drivers {display:flex;flex-direction:column;}
+.hf .driverlist {margin:15px 0 4px;flex:1;display:grid;}
+.hf .driver {display:grid;grid-template-columns:150px 1fr 58px;align-items:center;
+  gap:10px;font-size:14px;min-height:25px;}
+.hf .driver > div {position:relative;height:100%;
+  background:linear-gradient(to right,transparent calc(50% - .5px),#adbacb 50%,
+  transparent calc(50% + .75px));}
+.hf .driver i {position:absolute;top:50%;transform:translateY(-50%);height:10px;}
+.hf .groups i {height:15px;}
+.hf .raise i {background:var(--teal);left:50%;border-radius:0 4px 4px 0;}
+.hf .lower i {background:var(--purple);right:50%;border-radius:4px 0 0 4px;}
+.hf .driver b {text-align:right;font-weight:600;color:#006c60;}
+.hf .lower b {color:#6048b5;}
+.hf .drivers .fine {font-size:13px;}
+.st-key-inspect {background:white;border-radius:17px;padding:21px 25px;border:1px solid #dce3eb;}
+.hf .compare {display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-weight:650;font-size:24px;margin:7px 0;}
+.hf .compare span {font-weight:400;color:#617891;}
+.hf .compare b {background:#eef3f8;padding:3px 8px;font-size:14px;border-radius:6px;
+  font-weight:600;color:#38506c;}
+.hf.sensitivity strong {color:var(--ink);font-weight:600;}
+@media(max-width:640px) {
+  .st-key-workspace button[data-variant="segmented_control"] {margin:0;padding:0 5px 7px;
+    flex:1;min-width:0;}
+  .st-key-workspace button p {white-space:normal;line-height:1.2;}
+  .hf .driver {grid-template-columns:117px 1fr 43px;gap:6px;font-size:12px;min-height:28px;}
+  .hf .groups .driver {min-height:36px;}
+  .hf .scorelines {margin:15px 0;gap:6px;font-size:14px;}
+  .st-key-inspect {padding:17px;}
+}
