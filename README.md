@@ -4,14 +4,14 @@ Can price, volume and market information available after a completed session imp
 
 ## Run the research dashboard
 
-Explore model selection and recalibration on synthetic five-session forecasts. The selector won 13 of 20 weak-signal simulations against fixed logistic regression but had slightly higher average log loss. The interactive chart shows how the size of the losses affected the result.
+Start with **Prediction replay**. Choose a fictional stock and a signal date, inspect the model’s raw probability of a rise, then reveal the next five closes. The earlier forecast table stays fixed at the selected date. **Forecast comparison** explores separate simulation studies on model selection and recalibration. All displayed results use synthetic development data.
 
 ```powershell
 python -m pip install -e ".[dev]"
 python -m streamlit run streamlit_app.py
 ```
 
-Run from the project root with Python 3.13. [Dashboard guide](docs/dashboard.md) · [Evidence and limitations](docs/market-review.md). No credentials, training run or market archive required.
+Run from the project root with Python 3.13. [Replay guide](docs/replay.md) · [Comparison guide](docs/dashboard.md) · [Evidence and limitations](docs/market-review.md). No credentials, training run or market archive required.
 
 ## Research history
 

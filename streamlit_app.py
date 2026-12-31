@@ -9,6 +9,7 @@ from statistics import fmean
 import streamlit as st
 
 from horizon_five.dashboard import METRICS, SIGNALS, Experiment, explore
+from horizon_five.replay_view import render_replay
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/arshdeep189/horizon-five"
@@ -29,10 +30,6 @@ def header() -> None:
       </div>
       <div class="tools"><span class="tag">Synthetic data</span>
       <a href="{REPO}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-    </div>
-    <div class="hf intro">
-      <h1>Forecast comparison</h1>
-      <div>How well do models predict a positive five-session return on fictional stocks?</div>
     </div>
     """)
 
@@ -219,11 +216,7 @@ def details(e: Experiment) -> None:
         )
 
 
-def main() -> None:
-    st.set_page_config(
-        page_title="Horizon Five · Forecast comparison", page_icon="◒", layout="wide"
-    )
-    header()
+def comparison() -> None:
     with st.container(key="filters"):
         left, middle, right = st.columns([1, 1, 1])
         study = left.selectbox("Study", list(STUDIES), key="study")
@@ -254,6 +247,30 @@ def main() -> None:
         f'<div class="hf pair">{methods(e)}{decisions(e)}</div>'
     )
     details(e)
+
+
+def main() -> None:
+    st.set_page_config(page_title="Horizon Five · Research", page_icon="◒", layout="wide")
+    header()
+    workspace = st.segmented_control(
+        "Workspace",
+        ("Prediction replay", "Forecast comparison"),
+        default="Prediction replay",
+        required=True,
+        key="workspace",
+        label_visibility="collapsed",
+    )
+    replaying = workspace == "Prediction replay"
+    summary = (
+        "Explore a historical forecast for a fictional stock, then reveal what happened."
+        if replaying
+        else "How well do models predict a positive five-session return on fictional stocks?"
+    )
+    st.html(f'<div class="hf intro"><h1>{workspace}</h1><div>{summary}</div></div>')
+    if replaying:
+        render_replay(ROOT / "docs")
+    else:
+        comparison()
     st.caption("Horizon Five   /   Synthetic development studies only. No live NSE forecasts.")
 
 

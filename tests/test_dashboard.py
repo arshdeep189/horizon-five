@@ -93,6 +93,7 @@ def test_accept_windows_line_endings_and_reject_changed_evidence(tmp_path):
 
 def start():
     app = AppTest.from_file(str(APP), default_timeout=30).run()
+    app.segmented_control(key="workspace").set_value("Forecast comparison").run()
     assert not app.exception and not app.error
     return app
 

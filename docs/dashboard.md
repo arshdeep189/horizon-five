@@ -13,7 +13,7 @@ python -m pytest -q tests/test_dashboard.py
 python -m streamlit run streamlit_app.py
 ```
 
-Open the local URL printed by Streamlit. Stop the server with Ctrl+C. No broker token, source archive, database, fitted model or earlier experiment run is required.
+Open the local URL printed by Streamlit and select **Forecast comparison** beside [Prediction replay](replay.md). Stop the server with Ctrl+C. No broker token, source archive, database, fitted model or earlier experiment run is required.
 
 ## A two-minute walkthrough
 
