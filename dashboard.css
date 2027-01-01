@@ -1,7 +1,6 @@
 /* Keep study graphics local. Streamlit controls retain native keyboard behavior. */
-[data-testid="stMainBlockContainer"] {max-width: 1240px; padding: 18px 4% 48px;}
-[data-testid="stHeader"] {background: transparent; height: 0;}
-[data-testid="stToolbar"] {top: 4px;}
+/* Leave the native Cloud toolbar its own row so clicks reach GitHub and Reset. */
+[data-testid="stMainBlockContainer"] {max-width: 1240px; padding: 4.75rem 4% 48px;}
 [data-testid="stMain"] {background: #f5f7fa;}
 .st-key-filters {margin-bottom: 5px;}
 .st-key-filters [data-testid="stWidgetLabel"] p {
