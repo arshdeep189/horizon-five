@@ -77,12 +77,17 @@ def _step(target: str) -> None:
 
 
 def _filters(data: dict, *, explaining: bool) -> tuple[str, date, int | str]:
+    restarting = st.session_state.pop("reset_replay", False)
+    if restarting:
+        st.session_state.stock = STOCKS[0]
+        st.session_state.window = WINDOWS[-1]
+        _reset()
     with st.container(key="filters"):
         left, middle, right = st.columns([1, 1.3, 1], vertical_alignment="bottom")
         symbol = left.segmented_control(
             "Fictional stock",
             STOCKS,
-            default=STOCKS[0],
+            default=None if restarting else STOCKS[0],
             required=True,
             width="stretch",
             key="stock",
@@ -91,14 +96,18 @@ def _filters(data: dict, *, explaining: bool) -> tuple[str, date, int | str]:
         signals = schedule(data, symbol)
         dates = [s.day.isoformat() for s in signals]
         default = max(i for i, s in enumerate(signals) if not s.excluded)
+        if restarting:
+            st.session_state.signal_date = dates[default]
         with middle.container(
             horizontal=True, vertical_alignment="bottom", wrap=False, gap="xxsmall"
         ):
             stamp = st.selectbox(
                 "Signal close",
                 dates,
-                index=default,
+                index=0 if "signal_date" in st.session_state else default,
                 key="signal_date",
+                help="Inputs stop at this close. The decision follows at 08:30 IST "
+                "before the next simulated session.",
                 on_change=_reset,
                 format_func=lambda d: date.fromisoformat(d).strftime("%d %b %Y"),
             )
@@ -127,10 +136,17 @@ def _filters(data: dict, *, explaining: bool) -> tuple[str, date, int | str]:
                 required=True,
                 width="stretch",
                 key="breakdown",
+                help="Group related inputs to see their combined effect on log-odds.",
             )
             return symbol, date.fromisoformat(stamp), breakdown
         window = right.segmented_control(
-            "Chart sessions", WINDOWS, default=60, required=True, width="stretch", key="window"
+            "Chart sessions",
+            WINDOWS,
+            default=None if restarting else WINDOWS[-1],
+            required=True,
+            width="stretch",
+            key="window",
+            help="Only the chart changes. Every forecast uses 60 sessions of history.",
         )
     return symbol, date.fromisoformat(stamp), window
 
@@ -281,8 +297,14 @@ def render_replay(docs: Path, *, explaining: bool = False) -> None:
     frame = project(data, symbol, day, window=window, reveal=show)
     _prediction(frame)
     with st.container(key="result", border=True):
-        left, right = st.columns([1, 3], vertical_alignment="center")
-        left.toggle("Reveal outcome", key="show_outcome", disabled=frame.signal.excluded)
+        left, right = st.columns([1, 2], vertical_alignment="center")
+        left.toggle(
+            "Reveal outcome",
+            key="show_outcome",
+            disabled=frame.signal.excluded,
+            help="The last five forecasts in each fold remain visible. Their outcomes "
+            "fall outside the scoring window and stay hidden.",
+        )
         with right:
             _result(frame)
     cutoff = date.fromisoformat(frame.model["training_cutoff"])

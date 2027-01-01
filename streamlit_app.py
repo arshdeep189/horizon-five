@@ -2,11 +2,18 @@
 
 import csv
 import io
+import sys
+from importlib.util import find_spec
 from math import ceil, floor
 from pathlib import Path
 from statistics import fmean
 
 import streamlit as st
+
+# A dashboard-only checkout has no installed research package. In development
+# and wheel tests, keep using the installed package.
+if find_spec("horizon_five") is None:
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from horizon_five.dashboard import METRICS, SIGNALS, Experiment, explore
 from horizon_five.quality_view import render_quality
@@ -23,17 +30,35 @@ def number(value: float) -> str:
     return f"{value:+.6f}".replace("-", "−")
 
 
+def reset_demo() -> None:
+    """Return this visitor to the original replay with the outcome hidden."""
+    st.session_state.workspace = "Prediction replay"
+    st.session_state.reset_replay = True
+
+
 def header() -> None:
     st.html(ROOT / "dashboard.css")
-    st.html(f"""
-    <div class="hf mast">
-      <div class="brand">
-        <span class="mark" aria-hidden="true"></span>Horizon Five
-      </div>
-      <div class="tools"><span class="tag">Synthetic data</span>
-      <a href="{REPO}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-    </div>
-    """)
+    with st.container(
+        key="masthead", horizontal=True, vertical_alignment="center", gap="small", wrap=False
+    ):
+        st.html(f"""
+        <div class="hf mast">
+          <div class="brand">
+            <span class="mark" aria-hidden="true"></span>Horizon Five
+          </div>
+          <div class="tools"><span class="tag">Synthetic data</span>
+          <a href="{REPO}" target="_blank" rel="noopener noreferrer"
+             aria-label="Horizon Five on GitHub (opens in a new tab)">GitHub ↗</a></div>
+        </div>
+        """)
+        st.button(
+            "Reset",
+            key="reset_demo",
+            type="tertiary",
+            icon=":material/restart_alt:",
+            help="Return to the original replay and hide the outcome in this session.",
+            on_click=reset_demo,
+        )
 
 
 def takeaway(e: Experiment) -> str:
@@ -221,7 +246,12 @@ def details(e: Experiment) -> None:
 def comparison() -> None:
     with st.container(key="filters"):
         left, middle, right = st.columns([1, 1, 1])
-        study = left.selectbox("Study", list(STUDIES), key="study")
+        study = left.selectbox(
+            "Study",
+            list(STUDIES),
+            key="study",
+            help="Compare model selection with fixed logistic, or recalibration with raw scores.",
+        )
         signal = middle.segmented_control(
             "Signal strength",
             SIGNALS,
@@ -230,6 +260,7 @@ def comparison() -> None:
             required=True,
             width="stretch",
             key="signal",
+            help="How strongly we made past volume influence future returns in the simulation.",
         )
         metric = right.segmented_control(
             "Scoring metric",
@@ -238,6 +269,7 @@ def comparison() -> None:
             required=True,
             width="stretch",
             key="metric",
+            help="Lower is better. Log loss penalizes confident mistakes especially heavily.",
         )
     try:
         e = explore(ROOT / "docs", STUDIES[study], signal, metric)
@@ -270,22 +302,19 @@ def main() -> None:
     )
     summary = {
         "Prediction replay": (
-            "Explore a historical forecast for a fictional stock, then reveal what happened."
+            "Choose a fictional stock and date. Reveal the next five closes to check the forecast."
         ),
         "Explain forecast": (
-            "See how the 11 inputs raised or lowered this five-session probability estimate."
+            "See how 11 inputs shaped this forecast. Change one input to explore its effect."
         ),
         "Forecast comparison": (
-            "How well do models predict a positive five-session return on fictional stocks?"
+            "Compare two methods across 20 simulations. A negative difference favors the first."
         ),
         "Research": (
             "Pooled logistic log loss was lower than both benchmarks in development and "
             "higher in the locked simulation."
         ),
-        "Data quality": (
-            "Check the original synthetic inputs or introduce a fault to see how the "
-            "validator handles it."
-        ),
+        "Data quality": ("Introduce a fault in a temporary copy and see which checks catch it."),
     }[workspace]
     title = "Research &amp; evaluation" if workspace == "Research" else workspace
     st.html(f'<div class="hf intro"><h1>{title}</h1><div>{summary}</div></div>')
@@ -297,7 +326,10 @@ def main() -> None:
         render_quality(ROOT / "docs")
     else:
         render_replay(ROOT / "docs", explaining=workspace == "Explain forecast")
-    st.caption("Horizon Five   /   Synthetic studies only. No live NSE forecasts.")
+    st.caption(
+        "Synthetic studies only. No live NSE forecasts.   ·   "
+        f"[Source code]({REPO})   ·   [Research limits]({REPO}/blob/main/docs/market-review.md)"
+    )
 
 
 if __name__ == "__main__":

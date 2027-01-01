@@ -33,6 +33,16 @@ def _number(value: float | None, spec: str = ".6f") -> str:
     return "—" if value is None else format(value, spec).replace("-", "−")
 
 
+HELP = {
+    "study": "The locked result records a one-time test. Development uses a separate simulation.",
+    "ref": "Frequency uses past outcomes. Momentum uses the direction of recent returns.",
+    "chart": "Calibration compares P(up) with the up rate. Confidence compares the "
+    "probability of the predicted class with its accuracy.",
+    "stock": "Stock filters apply only to the development replay.",
+    "fold": "Each fold evaluates later dates after training on earlier observations.",
+}
+
+
 def _controls() -> tuple[bool, str, str, str, int]:
     with st.container(key="filters"):
         first, second, third = st.columns(3)
@@ -43,6 +53,7 @@ def _controls() -> tuple[bool, str, str, str, int]:
                 choices,
                 default=choices[0],
                 key="research_" + key,
+                help=HELP[key],
                 required=True,
                 width="stretch",
             )

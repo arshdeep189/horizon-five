@@ -15,11 +15,14 @@ Switch to **Explain forecast** to inspect how the 11 inputs contributed to that 
 **Data quality** checks all 328 simulated equity bars and 164 benchmark closes against the replay calendar. Select **Duplicate replaces a bar** to see how 328 rows can contain only 327 distinct stock-dates. The chart keeps the original forecast schedule and scoring exclusions visible.
 
 ```powershell
-python -m pip install -e ".[dev]"
+python -m pip install -r requirements.txt
+python examples/check_demo.py
 python -m streamlit run streamlit_app.py
 ```
 
-Run from the project root with Python 3.13. [Replay guide](docs/replay.md) · [Explanation guide](docs/explanations.md) · [Comparison guide](docs/dashboard.md) · [Research guide](docs/research.md) · [Data quality guide](docs/quality-workspace.md) · [Evidence and limitations](docs/market-review.md). No credentials, training run or market archive required.
+Run these commands from the project root in a fresh Python 3.13 environment. If you already have the development environment, skip the install. The demo reads seven reviewed synthetic files. **Reset** returns only your session to the original replay and hides the outcome. [Public demo checks and developer setup](docs/public-demo.md).
+
+[Replay guide](docs/replay.md) · [Explanation guide](docs/explanations.md) · [Comparison guide](docs/dashboard.md) · [Research guide](docs/research.md) · [Data quality guide](docs/quality-workspace.md) · [Evidence and limitations](docs/market-review.md). No credentials, training run or market archive required.
 
 ## Research history
 

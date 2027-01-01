@@ -1,0 +1,5 @@
+# Public synthetic dashboard only. Use pyproject.toml for research and development.
+streamlit==1.69.0
+numpy==2.5.5
+pandas==3.1.2
+plotly==7.3.0

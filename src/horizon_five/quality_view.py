@@ -42,7 +42,12 @@ NOTES = {
 def _controls(source: Release) -> tuple[str, date, str]:
     with st.container(key="filters"):
         first, second, third = st.columns([1.25, 1, 1])
-        case = first.selectbox("Validation case", CASES, key="quality_case")
+        case = first.selectbox(
+            "Validation case",
+            CASES,
+            key="quality_case",
+            help="Change a temporary copy of the inputs. Saved forecasts and scores stay fixed.",
+        )
         stock = second.segmented_control(
             "Fictional stock",
             STOCKS,
