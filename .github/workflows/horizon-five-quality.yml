@@ -188,6 +188,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
+      - name: Check staged demo inputs and credential markers before installation
+        run: python examples/check_release.py
+
       - name: Install only the dashboard requirements
         run: |
           python -m pip install -r requirements.txt

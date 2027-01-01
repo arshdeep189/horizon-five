@@ -24,6 +24,11 @@ def _git(*args: str, stdin: bytes = b"") -> bytes:
 
 
 def _check_rules() -> None:
+    # Git checks the working tree. An unstaged repair must not mask a broken index.
+    rules = ROOT / ".gitignore"
+    staged = _git("show", ":.gitignore").replace(b"\r\n", b"\n")
+    if rules.is_symlink() or rules.read_bytes().replace(b"\r\n", b"\n") != staged:
+        raise RuntimeError("Working and staged ignore rules differ")
     # Git emits four NUL-delimited fields per match. Require a positive rule from
     # the repository itself, even if a developer's global ignore file masks a gap.
     probes = b"".join(name.encode() + b"\0" for name in PROBES)
@@ -67,7 +72,7 @@ def main() -> int:
             _reserved(path.decode("utf-8", "surrogateescape")) for path in entries if path
         )
     except (OSError, subprocess.SubprocessError, RuntimeError, ValueError):
-        print("FAIL | Could not verify repository rules. Check Git and the root .gitignore.")
+        print("FAIL | Could not verify repository rules. Check Git and the staged .gitignore.")
         return 1
     if blocked:
         print(

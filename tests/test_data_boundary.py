@@ -77,6 +77,7 @@ def test_forced_add_fails_without_echoing_private_details(repo: Path, path: str)
 def test_global_or_local_excludes_cannot_replace_repository_rule(repo: Path) -> None:
     rules = repo / ".gitignore"
     rules.write_text(rules.read_text().replace("/private/", ""), encoding="utf-8")
+    _git(repo, "add", ".gitignore")
     (repo / ".git/info/exclude").write_text("/private/\n", encoding="utf-8")
     assert _check(repo).returncode == 1
 
@@ -93,3 +94,14 @@ def test_fails_closed_without_git_checkout(tmp_path: Path) -> None:
     result = _check(tmp_path)
     assert result.returncode == 1
     assert "FAIL" in result.stdout
+
+
+def test_unstaged_repair_cannot_hide_broken_staged_ignore_rules(repo: Path) -> None:
+    rules = repo / ".gitignore"
+    good = rules.read_text(encoding="utf-8")
+    rules.write_text(good.replace("/private/", ""), encoding="utf-8")
+    _git(repo, "add", ".gitignore")
+    rules.write_text(good, encoding="utf-8")
+    assert _check(repo).returncode == 1
+    _git(repo, "add", ".gitignore")
+    assert _check(repo).returncode == 0

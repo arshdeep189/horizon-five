@@ -49,11 +49,11 @@ The target excludes cash dividend income. Verify the volume unit independently. 
 Use a Git checkout with the tracked root ignore file. Keep live data under the ignored root private directory. No live data or token is required for the following commands.
 
 ```sh
-python examples/check_data_boundary.py
+python examples/check_release.py
 git diff --cached --stat
 git diff --cached
 ```
 
-Review the diff locally. Do not paste private content into chat. The script checks ten example paths against repository ignore rules and looks for reserved paths in the Git index, including files added by force. Run it again after staging. A failure stops this check without deleting or changing files.
+Review the diff locally. Keep private content out of chat. The path check in `python examples/check_data_boundary.py` verifies that the staged root ignore rules match the working copy, runs ten ignore probes and checks the Git index for reserved paths, including files added by force. Keep local files under the designated ignored roots.
 
-The check does not scan contents, history, external storage or every possible filename. A secret embedded in Python or a screenshot could still pass. CI repeats the check after a push, which is too late to prevent an upload. Check locally first.
+The [release check](public-demo.md#release-check-before-pushing) adds a limited scan of tracked content and compares the staged dashboard inputs with the local files. A local check before pushing can catch an accidental disclosure earlier than CI. The check does not inspect history, external storage or text inside screenshots. Always review the intended files yourself.

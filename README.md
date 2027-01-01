@@ -24,6 +24,8 @@ Run these commands from the project root in a fresh Python 3.13 environment. If 
 
 [Replay guide](docs/replay.md) · [Explanation guide](docs/explanations.md) · [Comparison guide](docs/dashboard.md) · [Research guide](docs/research.md) · [Data quality guide](docs/quality-workspace.md) · [Evidence and limitations](docs/market-review.md). No credentials, training run or market archive required.
 
+Before pushing a demo change, stage the intended files and run `python examples/check_release.py`. The [release checklist](docs/public-demo.md#release-check-before-pushing) covers the Git index, public inputs, disclosure settings and browser tests.
+
 ## Research history
 
 **Phase 18A · Research integrity audit.** The training code now rejects mismatched synthetic features even when seeds and dates agree. All 2,256,000 fixed logistic forecasts across three development studies matched their reconstructed probabilities. Run `python examples/audit_reference.py` for a temporary rehearsal. [Findings, evidence and limitations](docs/research-audit.md)
