@@ -8,14 +8,16 @@ Start with **Prediction replay**. Choose a fictional stock and a signal date, in
 
 Switch to **Explain forecast** to inspect how the 11 inputs contributed to that same probability. Try setting one input to its training mean while the others stay fixed.
 
-**Forecast comparison** explores separate simulation studies on model selection and recalibration. All displayed results use synthetic development data.
+**Forecast comparison** explores separate simulation studies on model selection and recalibration. All studies in the app use fictional equities.
+
+**Research** opens on the locked study. Logistic regression had higher log loss than historical frequency by 0.232141 across 100 scored dates. In the separate development replay it had lower loss by 0.069411 across 40 dates. Inspect the two studies separately, compare confidence with accuracy, and check the scored and excluded dates for each development fold.
 
 ```powershell
 python -m pip install -e ".[dev]"
 python -m streamlit run streamlit_app.py
 ```
 
-Run from the project root with Python 3.13. [Replay guide](docs/replay.md) · [Explanation guide](docs/explanations.md) · [Comparison guide](docs/dashboard.md) · [Evidence and limitations](docs/market-review.md). No credentials, training run or market archive required.
+Run from the project root with Python 3.13. [Replay guide](docs/replay.md) · [Explanation guide](docs/explanations.md) · [Comparison guide](docs/dashboard.md) · [Research guide](docs/research.md) · [Evidence and limitations](docs/market-review.md). No credentials, training run or market archive required.
 
 ## Research history
 

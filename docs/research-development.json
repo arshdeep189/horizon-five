@@ -1,0 +1,1661 @@
+{
+  "replay": "5c0e67312498b644f27eb08747ff4239e3bb84cebc8c43f7494053fa717346c7",
+  "panels": {
+    "Both": {
+      "0": {
+        "forecasts": 120,
+        "scored": 80,
+        "dates": 40,
+        "positives": 46,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.659979,
+            "brier": 0.234051,
+            "accuracy": 0.575,
+            "balanced_accuracy": 0.5,
+            "precision": 0.575,
+            "recall": 1.0,
+            "f1": 0.730159,
+            "roc_auc": 0.717391,
+            "average_precision": 0.794203,
+            "pr_auc": 0.832609
+          },
+          "momentum": {
+            "log_loss": 0.699825,
+            "brier": 0.252079,
+            "accuracy": 0.575,
+            "balanced_accuracy": 0.5,
+            "precision": 0.575,
+            "recall": 1.0,
+            "f1": 0.730159,
+            "roc_auc": 0.528133,
+            "average_precision": 0.636164,
+            "pr_auc": 0.516233
+          },
+          "logistic": {
+            "log_loss": 0.590568,
+            "brier": 0.206747,
+            "accuracy": 0.6625,
+            "balanced_accuracy": 0.65665,
+            "precision": 0.711111,
+            "recall": 0.695652,
+            "f1": 0.703297,
+            "roc_auc": 0.722506,
+            "average_precision": 0.796489,
+            "pr_auc": 0.793658
+          }
+        },
+        "gaps": {
+          "frequency": -0.069411,
+          "momentum": -0.109257
+        },
+        "confusion": [
+          [
+            21,
+            13
+          ],
+          [
+            14,
+            32
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.164342,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 16,
+            "dates": 15,
+            "mean_p": 0.320166,
+            "positive_rate": 0.4375
+          },
+          {
+            "n": 32,
+            "dates": 28,
+            "mean_p": 0.508503,
+            "positive_rate": 0.5625
+          },
+          {
+            "n": 17,
+            "dates": 16,
+            "mean_p": 0.700866,
+            "positive_rate": 0.647059
+          },
+          {
+            "n": 11,
+            "dates": 9,
+            "mean_p": 0.909278,
+            "positive_rate": 0.909091
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 32,
+            "dates": 28,
+            "errors": 13,
+            "mean_confidence": 0.546791
+          },
+          "MID": {
+            "n": 19,
+            "dates": 18,
+            "errors": 8,
+            "mean_confidence": 0.643538
+          },
+          "HIGH": {
+            "n": 29,
+            "dates": 23,
+            "errors": 6,
+            "mean_confidence": 0.824467
+          }
+        }
+      },
+      "1": {
+        "forecasts": 30,
+        "scored": 20,
+        "dates": 10,
+        "positives": 20,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.395896,
+            "brier": 0.106879,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          },
+          "momentum": {
+            "log_loss": 0.476924,
+            "brier": 0.143876,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          },
+          "logistic": {
+            "log_loss": 0.355127,
+            "brier": 0.11231,
+            "accuracy": 0.85,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          }
+        },
+        "gaps": {
+          "frequency": -0.040769,
+          "momentum": -0.121797
+        },
+        "confusion": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            17
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 2,
+            "dates": 2,
+            "mean_p": 0.296248,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.541397,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.720755,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 10,
+            "dates": 8,
+            "mean_p": 0.916639,
+            "positive_rate": 1.0
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 4,
+            "dates": 4,
+            "errors": 1,
+            "mean_confidence": 0.544689
+          },
+          "MID": {
+            "n": 3,
+            "dates": 3,
+            "errors": 1,
+            "mean_confidence": 0.668772
+          },
+          "HIGH": {
+            "n": 13,
+            "dates": 9,
+            "errors": 1,
+            "mean_confidence": 0.880815
+          }
+        }
+      },
+      "2": {
+        "forecasts": 30,
+        "scored": 20,
+        "dates": 10,
+        "positives": 8,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.710492,
+            "brier": 0.258656,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.5,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429,
+            "roc_auc": 0.5,
+            "average_precision": 0.4,
+            "pr_auc": 0.7
+          },
+          "momentum": {
+            "log_loss": 0.720103,
+            "brier": 0.263433,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.5,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429,
+            "roc_auc": 0.229167,
+            "average_precision": 0.363889,
+            "pr_auc": 0.293056
+          },
+          "logistic": {
+            "log_loss": 0.608264,
+            "brier": 0.214014,
+            "accuracy": 0.6,
+            "balanced_accuracy": 0.541667,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.333333,
+            "roc_auc": 0.6875,
+            "average_precision": 0.600767,
+            "pr_auc": 0.569157
+          }
+        },
+        "gaps": {
+          "frequency": -0.102228,
+          "momentum": -0.111839
+        },
+        "confusion": [
+          [
+            10,
+            2
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.164342,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 6,
+            "dates": 6,
+            "mean_p": 0.286743,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 8,
+            "dates": 7,
+            "mean_p": 0.490573,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 2,
+            "dates": 2,
+            "mean_p": 0.664628,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 8,
+            "dates": 7,
+            "errors": 4,
+            "mean_confidence": 0.543353
+          },
+          "MID": {
+            "n": 4,
+            "dates": 4,
+            "errors": 2,
+            "mean_confidence": 0.66071
+          },
+          "HIGH": {
+            "n": 8,
+            "dates": 7,
+            "errors": 2,
+            "mean_confidence": 0.788574
+          }
+        }
+      },
+      "3": {
+        "forecasts": 30,
+        "scored": 20,
+        "dates": 10,
+        "positives": 8,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.814321,
+            "brier": 0.307972,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.5,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429,
+            "roc_auc": 0.5,
+            "average_precision": 0.4,
+            "pr_auc": 0.7
+          },
+          "momentum": {
+            "log_loss": 0.878896,
+            "brier": 0.336331,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.5,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429,
+            "roc_auc": 0.1875,
+            "average_precision": 0.3625,
+            "pr_auc": 0.2875
+          },
+          "logistic": {
+            "log_loss": 0.774151,
+            "brier": 0.285767,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.416667,
+            "precision": 0.333333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "roc_auc": 0.458333,
+            "average_precision": 0.449356,
+            "pr_auc": 0.387541
+          }
+        },
+        "gaps": {
+          "frequency": -0.040171,
+          "momentum": -0.104745
+        },
+        "confusion": [
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 4,
+            "dates": 3,
+            "mean_p": 0.344079,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 9,
+            "dates": 7,
+            "mean_p": 0.494738,
+            "positive_rate": 0.333333
+          },
+          {
+            "n": 6,
+            "dates": 5,
+            "mean_p": 0.703475,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.835665,
+            "positive_rate": 0.0
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 9,
+            "dates": 7,
+            "errors": 6,
+            "mean_confidence": 0.543086
+          },
+          "MID": {
+            "n": 6,
+            "dates": 5,
+            "errors": 4,
+            "mean_confidence": 0.636216
+          },
+          "HIGH": {
+            "n": 5,
+            "dates": 4,
+            "errors": 2,
+            "mean_confidence": 0.772581
+          }
+        }
+      },
+      "4": {
+        "forecasts": 30,
+        "scored": 20,
+        "dates": 10,
+        "positives": 10,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.719206,
+            "brier": 0.262696,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "roc_auc": 0.5,
+            "average_precision": 0.5,
+            "pr_auc": 0.75
+          },
+          "momentum": {
+            "log_loss": 0.723378,
+            "brier": 0.264677,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "roc_auc": 0.3,
+            "average_precision": 0.44,
+            "pr_auc": 0.475
+          },
+          "logistic": {
+            "log_loss": 0.624731,
+            "brier": 0.214897,
+            "accuracy": 0.8,
+            "balanced_accuracy": 0.8,
+            "precision": 0.75,
+            "recall": 0.9,
+            "f1": 0.818182,
+            "roc_auc": 0.79,
+            "average_precision": 0.729358,
+            "pr_auc": 0.703925
+          }
+        },
+        "gaps": {
+          "frequency": -0.094476,
+          "momentum": -0.098647
+        },
+        "confusion": [
+          [
+            7,
+            3
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.358347,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 11,
+            "dates": 10,
+            "mean_p": 0.520843,
+            "positive_rate": 0.636364
+          },
+          {
+            "n": 5,
+            "dates": 5,
+            "mean_p": 0.696321,
+            "positive_rate": 0.6
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 11,
+            "dates": 10,
+            "errors": 2,
+            "mean_confidence": 0.553086
+          },
+          "MID": {
+            "n": 6,
+            "dates": 6,
+            "errors": 1,
+            "mean_confidence": 0.626794
+          },
+          "HIGH": {
+            "n": 3,
+            "dates": 3,
+            "errors": 1,
+            "mean_confidence": 0.762484
+          }
+        }
+      }
+    },
+    "ALPHA": {
+      "0": {
+        "forecasts": 60,
+        "scored": 40,
+        "dates": 40,
+        "positives": 26,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.620388,
+            "brier": 0.214747,
+            "accuracy": 0.65,
+            "balanced_accuracy": 0.5,
+            "precision": 0.65,
+            "recall": 1.0,
+            "f1": 0.787879,
+            "roc_auc": 0.71978,
+            "average_precision": 0.826282,
+            "pr_auc": 0.858974
+          },
+          "momentum": {
+            "log_loss": 0.665271,
+            "brier": 0.23514,
+            "accuracy": 0.65,
+            "balanced_accuracy": 0.5,
+            "precision": 0.65,
+            "recall": 1.0,
+            "f1": 0.787879,
+            "roc_auc": 0.532967,
+            "average_precision": 0.703251,
+            "pr_auc": 0.562592
+          },
+          "logistic": {
+            "log_loss": 0.653681,
+            "brier": 0.233036,
+            "accuracy": 0.625,
+            "balanced_accuracy": 0.57967,
+            "precision": 0.703704,
+            "recall": 0.730769,
+            "f1": 0.716981,
+            "roc_auc": 0.585165,
+            "average_precision": 0.751376,
+            "pr_auc": 0.743467
+          }
+        },
+        "gaps": {
+          "frequency": 0.033293,
+          "momentum": -0.01159
+        },
+        "confusion": [
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            19
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.163292,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 2,
+            "dates": 2,
+            "mean_p": 0.335469,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 19,
+            "dates": 19,
+            "mean_p": 0.498221,
+            "positive_rate": 0.578947
+          },
+          {
+            "n": 13,
+            "dates": 13,
+            "mean_p": 0.699967,
+            "positive_rate": 0.692308
+          },
+          {
+            "n": 5,
+            "dates": 5,
+            "mean_p": 0.886113,
+            "positive_rate": 0.8
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 19,
+            "dates": 19,
+            "errors": 8,
+            "mean_confidence": 0.547729
+          },
+          "MID": {
+            "n": 9,
+            "dates": 9,
+            "errors": 3,
+            "mean_confidence": 0.647484
+          },
+          "HIGH": {
+            "n": 12,
+            "dates": 12,
+            "errors": 4,
+            "mean_confidence": 0.822379
+          }
+        }
+      },
+      "1": {
+        "forecasts": 15,
+        "scored": 10,
+        "dates": 10,
+        "positives": 10,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.395896,
+            "brier": 0.106879,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          },
+          "momentum": {
+            "log_loss": 0.476924,
+            "brier": 0.143876,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          },
+          "logistic": {
+            "log_loss": 0.364901,
+            "brier": 0.110567,
+            "accuracy": 0.9,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          }
+        },
+        "gaps": {
+          "frequency": -0.030995,
+          "momentum": -0.112023
+        },
+        "confusion": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.278436,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.540596,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.720755,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.898725,
+            "positive_rate": 1.0
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 1,
+            "dates": 1,
+            "errors": 0,
+            "mean_confidence": 0.540596
+          },
+          "MID": {
+            "n": 2,
+            "dates": 2,
+            "errors": 0,
+            "mean_confidence": 0.660188
+          },
+          "HIGH": {
+            "n": 7,
+            "dates": 7,
+            "errors": 1,
+            "mean_confidence": 0.839872
+          }
+        }
+      },
+      "2": {
+        "forecasts": 15,
+        "scored": 10,
+        "dates": 10,
+        "positives": 4,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.710492,
+            "brier": 0.258656,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.5,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429,
+            "roc_auc": 0.5,
+            "average_precision": 0.4,
+            "pr_auc": 0.7
+          },
+          "momentum": {
+            "log_loss": 0.717612,
+            "brier": 0.262194,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.5,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429,
+            "roc_auc": 0.25,
+            "average_precision": 0.4,
+            "pr_auc": 0.2
+          },
+          "logistic": {
+            "log_loss": 0.634298,
+            "brier": 0.22446,
+            "accuracy": 0.6,
+            "balanced_accuracy": 0.583333,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "roc_auc": 0.625,
+            "average_precision": 0.64881,
+            "pr_auc": 0.607143
+          }
+        },
+        "gaps": {
+          "frequency": -0.076194,
+          "momentum": -0.083314
+        },
+        "confusion": [
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.163292,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 7,
+            "dates": 7,
+            "mean_p": 0.491224,
+            "positive_rate": 0.428571
+          },
+          {
+            "n": 2,
+            "dates": 2,
+            "mean_p": 0.664628,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 7,
+            "dates": 7,
+            "errors": 3,
+            "mean_confidence": 0.547549
+          },
+          "MID": {
+            "n": 2,
+            "dates": 2,
+            "errors": 1,
+            "mean_confidence": 0.664628
+          },
+          "HIGH": {
+            "n": 1,
+            "dates": 1,
+            "errors": 0,
+            "mean_confidence": 0.836708
+          }
+        }
+      },
+      "3": {
+        "forecasts": 15,
+        "scored": 10,
+        "dates": 10,
+        "positives": 5,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.747673,
+            "brier": 0.275829,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "roc_auc": 0.5,
+            "average_precision": 0.5,
+            "pr_auc": 0.75
+          },
+          "momentum": {
+            "log_loss": 0.833127,
+            "brier": 0.314039,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "roc_auc": 0.1,
+            "average_precision": 0.5,
+            "pr_auc": 0.25
+          },
+          "logistic": {
+            "log_loss": 0.910959,
+            "brier": 0.344933,
+            "accuracy": 0.3,
+            "balanced_accuracy": 0.3,
+            "precision": 0.333333,
+            "recall": 0.4,
+            "f1": 0.363636,
+            "roc_auc": 0.2,
+            "average_precision": 0.410556,
+            "pr_auc": 0.340794
+          }
+        },
+        "gaps": {
+          "frequency": 0.163286,
+          "momentum": 0.077832
+        },
+        "confusion": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.392502,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 6,
+            "dates": 6,
+            "mean_p": 0.485302,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 2,
+            "dates": 2,
+            "mean_p": 0.702847,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.835665,
+            "positive_rate": 0.0
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 6,
+            "dates": 6,
+            "errors": 4,
+            "mean_confidence": 0.542896
+          },
+          "MID": {
+            "n": 2,
+            "dates": 2,
+            "errors": 1,
+            "mean_confidence": 0.633618
+          },
+          "HIGH": {
+            "n": 2,
+            "dates": 2,
+            "errors": 2,
+            "mean_confidence": 0.79081
+          }
+        }
+      },
+      "4": {
+        "forecasts": 15,
+        "scored": 10,
+        "dates": 10,
+        "positives": 7,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.627491,
+            "brier": 0.217625,
+            "accuracy": 0.7,
+            "balanced_accuracy": 0.5,
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.823529,
+            "roc_auc": 0.5,
+            "average_precision": 0.7,
+            "pr_auc": 0.85
+          },
+          "momentum": {
+            "log_loss": 0.633421,
+            "brier": 0.22045,
+            "accuracy": 0.7,
+            "balanced_accuracy": 0.5,
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.823529,
+            "roc_auc": 0.309524,
+            "average_precision": 0.642857,
+            "pr_auc": 0.642857
+          },
+          "logistic": {
+            "log_loss": 0.704567,
+            "brier": 0.252182,
+            "accuracy": 0.7,
+            "balanced_accuracy": 0.595238,
+            "precision": 0.75,
+            "recall": 0.857143,
+            "f1": 0.8,
+            "roc_auc": 0.428571,
+            "average_precision": 0.715533,
+            "pr_auc": 0.683787
+          }
+        },
+        "gaps": {
+          "frequency": 0.077076,
+          "momentum": 0.071146
+        },
+        "confusion": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 5,
+            "dates": 5,
+            "mean_p": 0.515044,
+            "positive_rate": 0.8
+          },
+          {
+            "n": 5,
+            "dates": 5,
+            "mean_p": 0.696321,
+            "positive_rate": 0.6
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 5,
+            "dates": 5,
+            "errors": 1,
+            "mean_confidence": 0.555205
+          },
+          "MID": {
+            "n": 3,
+            "dates": 3,
+            "errors": 1,
+            "mean_confidence": 0.63683
+          },
+          "HIGH": {
+            "n": 2,
+            "dates": 2,
+            "errors": 1,
+            "mean_confidence": 0.785558
+          }
+        }
+      }
+    },
+    "BETA": {
+      "0": {
+        "forecasts": 60,
+        "scored": 40,
+        "dates": 40,
+        "positives": 20,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.699569,
+            "brier": 0.253354,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "roc_auc": 0.725,
+            "average_precision": 0.7775,
+            "pr_auc": 0.815833
+          },
+          "momentum": {
+            "log_loss": 0.734379,
+            "brier": 0.269019,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "roc_auc": 0.5425,
+            "average_precision": 0.585147,
+            "pr_auc": 0.479373
+          },
+          "logistic": {
+            "log_loss": 0.527455,
+            "brier": 0.180458,
+            "accuracy": 0.7,
+            "balanced_accuracy": 0.7,
+            "precision": 0.722222,
+            "recall": 0.65,
+            "f1": 0.684211,
+            "roc_auc": 0.7925,
+            "average_precision": 0.829907,
+            "pr_auc": 0.825685
+          }
+        },
+        "gaps": {
+          "frequency": -0.172114,
+          "momentum": -0.206924
+        },
+        "confusion": [
+          [
+            15,
+            5
+          ],
+          [
+            7,
+            13
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 3,
+            "dates": 3,
+            "mean_p": 0.164692,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 14,
+            "dates": 14,
+            "mean_p": 0.31798,
+            "positive_rate": 0.357143
+          },
+          {
+            "n": 13,
+            "dates": 13,
+            "mean_p": 0.52353,
+            "positive_rate": 0.538462
+          },
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.703789,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 6,
+            "dates": 6,
+            "mean_p": 0.928582,
+            "positive_rate": 1.0
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 13,
+            "dates": 13,
+            "errors": 5,
+            "mean_confidence": 0.54542
+          },
+          "MID": {
+            "n": 10,
+            "dates": 10,
+            "errors": 5,
+            "mean_confidence": 0.639986
+          },
+          "HIGH": {
+            "n": 17,
+            "dates": 17,
+            "errors": 2,
+            "mean_confidence": 0.825941
+          }
+        }
+      },
+      "1": {
+        "forecasts": 15,
+        "scored": 10,
+        "dates": 10,
+        "positives": 10,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.395896,
+            "brier": 0.106879,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          },
+          "momentum": {
+            "log_loss": 0.476924,
+            "brier": 0.143876,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          },
+          "logistic": {
+            "log_loss": 0.345353,
+            "brier": 0.114052,
+            "accuracy": 0.8,
+            "balanced_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "roc_auc": null,
+            "average_precision": null,
+            "pr_auc": null
+          }
+        },
+        "gaps": {
+          "frequency": -0.050542,
+          "momentum": -0.131571
+        },
+        "confusion": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.31406,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 3,
+            "dates": 3,
+            "mean_p": 0.541664,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 6,
+            "dates": 6,
+            "mean_p": 0.928582,
+            "positive_rate": 1.0
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 3,
+            "dates": 3,
+            "errors": 1,
+            "mean_confidence": 0.546054
+          },
+          "MID": {
+            "n": 1,
+            "dates": 1,
+            "errors": 1,
+            "mean_confidence": 0.68594
+          },
+          "HIGH": {
+            "n": 6,
+            "dates": 6,
+            "errors": 0,
+            "mean_confidence": 0.928582
+          }
+        }
+      },
+      "2": {
+        "forecasts": 15,
+        "scored": 10,
+        "dates": 10,
+        "positives": 4,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.710492,
+            "brier": 0.258656,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.5,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429,
+            "roc_auc": 0.5,
+            "average_precision": 0.4,
+            "pr_auc": 0.7
+          },
+          "momentum": {
+            "log_loss": 0.722593,
+            "brier": 0.264671,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.5,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429,
+            "roc_auc": 0.208333,
+            "average_precision": 0.341667,
+            "pr_auc": 0.358333
+          },
+          "logistic": {
+            "log_loss": 0.58223,
+            "brier": 0.203568,
+            "accuracy": 0.6,
+            "balanced_accuracy": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.916667,
+            "average_precision": 0.8875,
+            "pr_auc": 0.870833
+          }
+        },
+        "gaps": {
+          "frequency": -0.128261,
+          "momentum": -0.140363
+        },
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 3,
+            "dates": 3,
+            "mean_p": 0.164692,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 6,
+            "dates": 6,
+            "mean_p": 0.286743,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 1,
+            "dates": 1,
+            "mean_p": 0.486019,
+            "positive_rate": 1.0
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 1,
+            "dates": 1,
+            "errors": 1,
+            "mean_confidence": 0.513981
+          },
+          "MID": {
+            "n": 2,
+            "dates": 2,
+            "errors": 1,
+            "mean_confidence": 0.656792
+          },
+          "HIGH": {
+            "n": 7,
+            "dates": 7,
+            "errors": 2,
+            "mean_confidence": 0.781698
+          }
+        }
+      },
+      "3": {
+        "forecasts": 15,
+        "scored": 10,
+        "dates": 10,
+        "positives": 3,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.880969,
+            "brier": 0.340115,
+            "accuracy": 0.3,
+            "balanced_accuracy": 0.5,
+            "precision": 0.3,
+            "recall": 1.0,
+            "f1": 0.461538,
+            "roc_auc": 0.5,
+            "average_precision": 0.3,
+            "pr_auc": 0.65
+          },
+          "momentum": {
+            "log_loss": 0.924665,
+            "brier": 0.358623,
+            "accuracy": 0.3,
+            "balanced_accuracy": 0.5,
+            "precision": 0.3,
+            "recall": 1.0,
+            "f1": 0.461538,
+            "roc_auc": 0.309524,
+            "average_precision": 0.255556,
+            "pr_auc": 0.35
+          },
+          "logistic": {
+            "log_loss": 0.637342,
+            "brier": 0.226601,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.547619,
+            "precision": 0.333333,
+            "recall": 0.666667,
+            "f1": 0.444444,
+            "roc_auc": 0.761905,
+            "average_precision": 0.791667,
+            "pr_auc": 0.776786
+          }
+        },
+        "gaps": {
+          "frequency": -0.243627,
+          "momentum": -0.287323
+        },
+        "confusion": [
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 3,
+            "dates": 3,
+            "mean_p": 0.327939,
+            "positive_rate": 0.333333
+          },
+          {
+            "n": 3,
+            "dates": 3,
+            "mean_p": 0.513611,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.703789,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 3,
+            "dates": 3,
+            "errors": 2,
+            "mean_confidence": 0.543464
+          },
+          "MID": {
+            "n": 4,
+            "dates": 4,
+            "errors": 3,
+            "mean_confidence": 0.637515
+          },
+          "HIGH": {
+            "n": 3,
+            "dates": 3,
+            "errors": 0,
+            "mean_confidence": 0.760428
+          }
+        }
+      },
+      "4": {
+        "forecasts": 15,
+        "scored": 10,
+        "dates": 10,
+        "positives": 3,
+        "metrics": {
+          "frequency": {
+            "log_loss": 0.810921,
+            "brier": 0.307766,
+            "accuracy": 0.3,
+            "balanced_accuracy": 0.5,
+            "precision": 0.3,
+            "recall": 1.0,
+            "f1": 0.461538,
+            "roc_auc": 0.5,
+            "average_precision": 0.3,
+            "pr_auc": 0.65
+          },
+          "momentum": {
+            "log_loss": 0.813334,
+            "brier": 0.308905,
+            "accuracy": 0.3,
+            "balanced_accuracy": 0.5,
+            "precision": 0.3,
+            "recall": 1.0,
+            "f1": 0.461538,
+            "roc_auc": 0.309524,
+            "average_precision": 0.255556,
+            "pr_auc": 0.35
+          },
+          "logistic": {
+            "log_loss": 0.544895,
+            "brier": 0.177612,
+            "accuracy": 0.9,
+            "balanced_accuracy": 0.928571,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.857143,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "pr_auc": 1.0
+          }
+        },
+        "gaps": {
+          "frequency": -0.266027,
+          "momentum": -0.26844
+        },
+        "confusion": [
+          [
+            6,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "reliability": [
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 4,
+            "dates": 4,
+            "mean_p": 0.358347,
+            "positive_rate": 0.0
+          },
+          {
+            "n": 6,
+            "dates": 6,
+            "mean_p": 0.525675,
+            "positive_rate": 0.5
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          },
+          {
+            "n": 0,
+            "dates": 0,
+            "mean_p": null,
+            "positive_rate": null
+          }
+        ],
+        "confidence": {
+          "LOW": {
+            "n": 6,
+            "dates": 6,
+            "errors": 1,
+            "mean_confidence": 0.55132
+          },
+          "MID": {
+            "n": 3,
+            "dates": 3,
+            "errors": 0,
+            "mean_confidence": 0.616759
+          },
+          "HIGH": {
+            "n": 1,
+            "dates": 1,
+            "errors": 0,
+            "mean_confidence": 0.716336
+          }
+        }
+      }
+    }
+  }
+}

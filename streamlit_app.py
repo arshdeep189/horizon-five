@@ -10,6 +10,7 @@ import streamlit as st
 
 from horizon_five.dashboard import METRICS, SIGNALS, Experiment, explore
 from horizon_five.replay_view import render_replay
+from horizon_five.research_view import render_research
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/arshdeep189/horizon-five"
@@ -254,7 +255,7 @@ def main() -> None:
     header()
     workspace = st.segmented_control(
         "Workspace",
-        ("Prediction replay", "Explain forecast", "Forecast comparison"),
+        ("Prediction replay", "Explain forecast", "Forecast comparison", "Research"),
         default="Prediction replay",
         required=True,
         key="workspace",
@@ -270,13 +271,20 @@ def main() -> None:
         "Forecast comparison": (
             "How well do models predict a positive five-session return on fictional stocks?"
         ),
+        "Research": (
+            "Pooled logistic log loss was lower than both benchmarks in development and "
+            "higher in the locked simulation."
+        ),
     }[workspace]
-    st.html(f'<div class="hf intro"><h1>{workspace}</h1><div>{summary}</div></div>')
+    title = "Research &amp; evaluation" if workspace == "Research" else workspace
+    st.html(f'<div class="hf intro"><h1>{title}</h1><div>{summary}</div></div>')
     if workspace == "Forecast comparison":
         comparison()
+    elif workspace == "Research":
+        render_research(ROOT / "docs")
     else:
         render_replay(ROOT / "docs", explaining=workspace == "Explain forecast")
-    st.caption("Horizon Five   /   Synthetic development studies only. No live NSE forecasts.")
+    st.caption("Horizon Five   /   Synthetic studies only. No live NSE forecasts.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,49 @@
+{
+  "receipt": "0c977ac6b305b256d814278d823571e5f4cd2105b6bedf2ecdbafbc9fba18999",
+  "protocol": "fd9cbc985bd9b1700ae655a6f73749b84cc2fa0113ef441263bd5a0bbbc395aa",
+  "seed": 161963,
+  "intervals": {
+    "frequency": [0.130788, 0.328953],
+    "momentum": [0.132253, 0.318811]
+  },
+  "panel": {
+    "forecasts": 210,
+    "scored": 200,
+    "dates": 100,
+    "positives": 100,
+    "metrics": {
+      "frequency": {
+        "log_loss": 0.693147, "brier": 0.250000, "accuracy": 0.500000,
+        "balanced_accuracy": 0.500000, "precision": 0.500000, "recall": 1.000000,
+        "f1": 0.666667, "roc_auc": 0.500000, "average_precision": 0.500000,
+        "pr_auc": 0.750000
+      },
+      "momentum": {
+        "log_loss": 0.697451, "brier": 0.252121, "accuracy": 0.520000,
+        "balanced_accuracy": 0.520000, "precision": 0.520000, "recall": 0.520000,
+        "f1": 0.520000, "roc_auc": 0.520000, "average_precision": 0.510400,
+        "pr_auc": 0.640000
+      },
+      "logistic": {
+        "log_loss": 0.925288, "brier": 0.342539, "accuracy": 0.410000,
+        "balanced_accuracy": 0.410000, "precision": 0.387500, "recall": 0.310000,
+        "f1": 0.344444, "roc_auc": 0.413900, "average_precision": 0.433617,
+        "pr_auc": 0.427444
+      }
+    },
+    "gaps": {"frequency": 0.232141, "momentum": 0.227837},
+    "confusion": [[51, 49], [69, 31]],
+    "reliability": [
+      {"n": 31, "dates": 24, "mean_p": 0.136767, "positive_rate": 0.516129},
+      {"n": 69, "dates": 54, "mean_p": 0.300625, "positive_rate": 0.594203},
+      {"n": 41, "dates": 36, "mean_p": 0.507142, "positive_rate": 0.487805},
+      {"n": 42, "dates": 38, "mean_p": 0.692617, "positive_rate": 0.404762},
+      {"n": 17, "dates": 17, "mean_p": 0.868273, "positive_rate": 0.352941}
+    ],
+    "confidence": {
+      "LOW": {"n": 41, "dates": 36, "errors": 25, "mean_confidence": 0.545647},
+      "MID": {"n": 58, "dates": 53, "errors": 30, "mean_confidence": 0.652636},
+      "HIGH": {"n": 101, "dates": 73, "errors": 63, "mean_confidence": 0.802126}
+    }
+  }
+}

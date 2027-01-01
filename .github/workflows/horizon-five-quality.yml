@@ -156,6 +156,9 @@ jobs:
       - name: Verify the 11 contributions for every synthetic forecast
         run: python examples/check_explanations.py
 
+      - name: Reconcile research panels with synthetic development forecasts
+        run: python examples/check_research.py
+
       - name: Run tests and report branch coverage
         if: matrix.install == 'editable'
         run: |
