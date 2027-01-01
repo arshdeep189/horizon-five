@@ -6,7 +6,7 @@ Horizon Five compares logistic regression, Random Forest and XGBoost with [histo
 
 **Synthetic data only.** All published forecasts concern fictional stocks. [Real NSE training remains on hold](docs/market-review.md).
 
-[Run locally](#run-locally) · [Research results](#research-results) · [Architecture](docs/architecture.md) · [Reproduce the studies](docs/reproduce.md) · [CI runs](https://github.com/arshdeep189/horizon-five/actions/workflows/horizon-five-quality.yml)
+[**Open the live demo**](https://horizon-five.streamlit.app/) · [Run locally](#run-locally) · [Research results](#research-results) · [Architecture](docs/architecture.md) · [Reproduce the studies](docs/reproduce.md) · [CI runs](https://github.com/arshdeep189/horizon-five/actions/workflows/horizon-five-quality.yml)
 
 How reliable were the model’s most optimistic forecasts? In a simulation reserved for evaluation, 17 estimates fell in the 80–100% band. Logistic regression predicted an **86.8%** chance of a rise on average. Prices rose in **6 of 17 cases (35.3%)**. That small sample illustrates the calibration problem explored below.
 
@@ -41,6 +41,12 @@ python3.13 -m venv .venv
 </details>
 
 Open the local URL Streamlit prints. For a checkout with the research dependencies already installed, run `python -m streamlit run streamlit_app.py` in that environment.
+
+### Research package
+
+[Release notes](CHANGELOG.md) · [Research setup](docs/reproduce.md#install-the-research-package)
+
+The wheel installs the Python modules for use in your own code. Use the matching source checkout for the dashboard, examples, protocols and saved results. The hosted demo follows `main`, so use a tagged checkout when citing a specific version.
 
 ### Try a forecast
 
