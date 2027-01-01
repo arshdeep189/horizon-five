@@ -302,3 +302,72 @@
   .hf.studyresults .scorewrap table {min-width:0;}
   .hf.studyresults :is(td,th) {padding:9px 1px;font-size:10.5px;}
 }
+
+/* Data quality · keep the original coverage separate from the temporary test. */
+.hf .qstatus .big span {font-size:.67em;color:#bfdae5;letter-spacing:-.6px;}
+.hf .qstatus .line {font-size:14px;margin-top:9px;color:#d5e1ee;}
+.hf .qstatus .line b {color:#fff;}
+.hf .qflag,.hf .qhold .line span {display:inline-block;align-self:flex-start;
+  font-weight:650;padding:3px 10px;border-radius:6px;font-size:13px;}
+.hf .qflag {margin:16px 0 6px;color:#ffe0a2;background:#ffcd6a1c;}
+.hf .qflag.passed {color:#93f4dd;background:#40ceb228;}
+.hf .qflag.rejected {color:#ffc9bd;background:#ed947429;}
+.hf .qtrace {display:flex;flex-direction:column;}
+.hf .qrail {display:grid;grid-template-columns:repeat(6,1fr);margin:auto 0;
+  padding:23px 0;align-items:center;}
+.hf .qnode {font-size:13px;display:grid;text-align:center;position:relative;color:var(--muted);}
+.hf .qnode b {font-size:15px;color:var(--ink);font-weight:620;}
+.hf .qnode small {font-size:12px;color:#006c61;}
+.hf .qnode i {display:block;border-radius:50%;width:15px;height:15px;
+  background:var(--teal);margin:13px auto;position:relative;box-shadow:0 0 0 4px #e1f6f2;}
+.hf .qnode:not(:last-child):before {content:"";position:absolute;top:39px;
+  height:2px;background:#cfe1e6;left:50%;width:100%;}
+.hf .qnode.flagged i {background:#c75a31;box-shadow:0 0 0 4px #ffe7dc;border-radius:4px;}
+.hf .qnode.flagged small {color:#9c3b15;font-weight:650;}
+.hf .qnote {font-size:14px;color:#425971;background:#f3f7fb;
+  padding:14px 17px;border-radius:11px;line-height:1.5;}
+.hf .qnote strong {display:block;color:var(--ink);font-weight:650;margin-bottom:4px;}
+.hf .qtrace .fine {font-size:13px;margin-top:13px;}
+.hf.qbottom {display:grid;grid-template-columns:58fr 42fr;gap:18px;margin-top:18px;}
+.hf .qwindows {display:grid;gap:13px;margin:21px 0;}
+.hf .qwindow {display:grid;grid-template-columns:49px minmax(0,1fr) 111px;gap:12px;
+  font-size:13px;align-items:center;font-weight:550;}
+.hf .qwindow > span:last-child {text-align:right;color:var(--muted);font-weight:400;}
+.hf .qwindow > div {display:grid;grid-template-columns:repeat(15,1fr);gap:4px;}
+.hf .qcell {background:var(--teal);height:20px;border-radius:3px;}
+.hf .qcell.excluded {background:var(--purple);}
+.hf .qcell.selected {outline:2px solid var(--ink);outline-offset:1px;}
+.hf .qhold .line span {color:#825018;background:#fff1d9;}
+.hf .qitems {display:grid;gap:7px;font-size:14px;margin:14px 0;}
+.hf .qitems div:before {content:"";display:inline-block;border:2px solid #c48532;
+  border-radius:50%;width:8px;height:8px;margin:0 10px 1px 0;box-sizing:border-box;}
+.hf .qhold a {color:#02695f;}
+@media(max-width:950px) {
+  .hf .qwindow {grid-template-columns:42px minmax(0,1fr) 94px;gap:6px;font-size:12px;}
+  .hf .qwindow > div {gap:3px;}
+  .hf .qnode b {font-size:13px;}
+  .hf .qnode small {font-size:11px;}
+}
+@media(max-width:780px) {
+  .hf.qbottom {grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px;}
+  .hf .qstatus .line {margin-top:6px;}
+  .st-key-filters .st-key-quality_stock button {min-width:0;padding-inline:5px;}
+}
+@media(max-width:700px) {
+  .st-key-workspace {width:100%;}
+  .st-key-workspace [role="radiogroup"] {min-width:100%;max-width:100%;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));}
+  .st-key-workspace button[data-variant="segmented_control"] {grid-column:span 2;
+    min-width:0;min-height:40px;margin:0;padding:3px 2px;}
+  .st-key-workspace button[data-variant="segmented_control"]:nth-child(n+4) {grid-column:span 3;}
+  .st-key-workspace button p {font-size:13px;white-space:normal;line-height:1.2;}
+}
+@media(max-width:510px) {
+  .hf .qrail {grid-template-columns:repeat(3,1fr);row-gap:17px;}
+  .hf .qnode:nth-child(3):before {display:none;}
+  .hf .qnode b {font-size:14px;}
+  .hf .qwindow {grid-template-columns:42px minmax(0,1fr);row-gap:2px;}
+  .hf .qwindow > span:last-child {grid-column:2;justify-self:start;font-size:11px;}
+  .hf .qwindows {gap:7px;}
+  .hf .qwindow i {height:16px;}
+}

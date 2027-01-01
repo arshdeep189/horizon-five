@@ -9,6 +9,7 @@ from statistics import fmean
 import streamlit as st
 
 from horizon_five.dashboard import METRICS, SIGNALS, Experiment, explore
+from horizon_five.quality_view import render_quality
 from horizon_five.replay_view import render_replay
 from horizon_five.research_view import render_research
 
@@ -255,7 +256,13 @@ def main() -> None:
     header()
     workspace = st.segmented_control(
         "Workspace",
-        ("Prediction replay", "Explain forecast", "Forecast comparison", "Research"),
+        (
+            "Prediction replay",
+            "Explain forecast",
+            "Forecast comparison",
+            "Research",
+            "Data quality",
+        ),
         default="Prediction replay",
         required=True,
         key="workspace",
@@ -275,6 +282,10 @@ def main() -> None:
             "Pooled logistic log loss was lower than both benchmarks in development and "
             "higher in the locked simulation."
         ),
+        "Data quality": (
+            "Check the original synthetic inputs or introduce a fault to see how the "
+            "validator handles it."
+        ),
     }[workspace]
     title = "Research &amp; evaluation" if workspace == "Research" else workspace
     st.html(f'<div class="hf intro"><h1>{title}</h1><div>{summary}</div></div>')
@@ -282,6 +293,8 @@ def main() -> None:
         comparison()
     elif workspace == "Research":
         render_research(ROOT / "docs")
+    elif workspace == "Data quality":
+        render_quality(ROOT / "docs")
     else:
         render_replay(ROOT / "docs", explaining=workspace == "Explain forecast")
     st.caption("Horizon Five   /   Synthetic studies only. No live NSE forecasts.")
