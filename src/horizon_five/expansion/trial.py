@@ -11,10 +11,10 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.pipeline import Pipeline
 
 from horizon_five.baselines import LOGISTIC, _rate, logistic_pipeline
-from horizon_five.data.controls import HORIZON
+from horizon_five.data.controls import HORIZON, REFERENCE_VOLUME
 from horizon_five.expansion.clock import SYMBOLS, Block, grid
 from horizon_five.expansion.ledger import coverage, learning_rows, record_evaluation
-from horizon_five.expansion.matrix import build_matrix
+from horizon_five.expansion.matrix import build_matrix, feature_rows, verified_rows
 from horizon_five.expansion.panel import Panel, prepare_panel
 from horizon_five.expansion.protocol import CLOCK, COUNT, MODELS, SCENARIOS, SWITCH
 from horizon_five.expansion.scenarios import check_gaps, count_feature, paired_markets
@@ -37,6 +37,7 @@ class Fit:
     last_endpoint: int
     n: int
     training_id: str
+    history_id: str
 
     def predict(self, x: pd.DataFrame, count: pd.DataFrame) -> pd.DataFrame:
         pd.testing.assert_index_equal(x.index, count.index)
@@ -62,6 +63,32 @@ def validate_probabilities(frame: pd.DataFrame) -> None:
         raise ValueError("Missing model, failed fit or invalid forecast")
 
 
+def _history_id(panel: Panel, last_endpoint: int) -> str:
+    """Bind a live fit to its observed prefix. Switches may share that entire prefix."""
+    h = hashlib.sha256(f"{panel.seed}/{last_endpoint}".encode())
+    history = panel.bars.loc[:last_endpoint]
+    for column in ("high", "low", "close", "volume"):
+        h.update(history[column].to_numpy(dtype="<f8").tobytes())
+    h.update(panel.benchmark.iloc[: last_endpoint + 1].to_numpy(dtype="<f8").tobytes())
+    return h.hexdigest()
+
+
+def _verified_count(panel: Panel, count: pd.DataFrame, keys: pd.MultiIndex) -> pd.DataFrame:
+    """Cross-check each diagnostic count against the five native volumes ending at t."""
+    offset = panel.bars.index.get_indexer(keys)
+    positions = offset[:, None] - len(SYMBOLS) * np.arange(HORIZON)
+    volume = panel.bars.volume.to_numpy()[positions]
+    expected = (volume > REFERENCE_VOLUME).sum(axis=1)
+    if (
+        list(count) != [COUNT]
+        or not count.index.is_unique
+        or count.index.names != keys.names
+        or not np.array_equal(count[COUNT].reindex(keys).to_numpy(), expected)
+    ):
+        raise ValueError("Volume counts disagree with the supplied panel")
+    return pd.DataFrame({COUNT: expected.astype(float)}, index=keys)
+
+
 def fit_models(panel: Panel, fit: Block, x: pd.DataFrame, count: pd.DataFrame) -> Fit:
     """Select mature labels by exact keys, never by the position of a surviving row."""
     if fit.role != "fit" or tuple(x.columns) != FEATURES or list(count) != [COUNT]:
@@ -76,9 +103,8 @@ def fit_models(panel: Panel, fit: Block, x: pd.DataFrame, count: pd.DataFrame) -
         or not ledger.mature_at.loc[y.index].le(ledger.deadline.loc[y.index]).all()
     ):
         raise ValueError("Incomplete training grid or single training class")
-    train, control = x.loc[y.index], count.loc[y.index]
-    pd.testing.assert_index_equal(train.index, y.index)
-    pd.testing.assert_index_equal(control.index, y.index)
+    train = verified_rows(panel, x, y.index)
+    control = _verified_count(panel, count, y.index)
     pooled = _rate(y)
     up = train.log_return_5.gt(0)
     rates = {bool(key): _rate(group) for key, group in y.groupby(up)}
@@ -97,6 +123,7 @@ def fit_models(panel: Panel, fit: Block, x: pd.DataFrame, count: pd.DataFrame) -
         fit.stop - 1,
         len(y),
         hashlib.sha256(design.tobytes()).hexdigest(),
+        _history_id(panel, fit.stop - 1),
     )
 
 
@@ -131,6 +158,16 @@ def record_fold(
     if fit.last_endpoint >= block.start:
         raise ValueError("Training crosses the forecast boundary")
 
+    if fit.history_id != _history_id(panel, fit.last_endpoint):
+        raise ValueError("Training history disagrees with the supplied panel")
+
+    # Confirm the supplied forecasts match this fit and these as-of windows.
+    # No outcomes have been read for this block.
+    current = feature_rows(panel, probabilities.index)
+    control = _verified_count(panel, count, probabilities.index)
+    if not probabilities.equals(fit.predict(current, control)):
+        raise ValueError("Forecasts disagree with the fitted model and supplied panel")
+
     def save(decision: pd.DataFrame) -> None:
         meta = decision[["as_of_at", "label_end", "deadline", "eligibility", "model_status"]]
         pending = meta.join(probabilities, validate="one_to_one").join(count, validate="one_to_one")
@@ -144,6 +181,11 @@ def record_fold(
     report = coverage(rows, block)
     if not report["complete"] or report["scored"] != len(block.scorable) * len(SYMBOLS):
         raise ValueError("Incomplete evaluation coverage")
+    # Check direction again after the label-free forecast has been saved.
+    closes = panel.bars.close.loc[block.start : block.stop - 1].unstack("symbol").to_numpy()
+    truth = closes[HORIZON:] > closes[:-HORIZON]
+    if not np.array_equal(rows.target.dropna().to_numpy(), truth.ravel()):
+        raise ValueError("Evaluation targets disagree with scheduled fifth closes")
     labels = rows[["target", "mature_at", "outcome_status", "reason"]]
     _persist(panel.seed, name, block, labels, "outcomes", write)
 

@@ -14,7 +14,7 @@ from horizon_five.baselines import _rate
 from horizon_five.data.controls import HORIZON
 from horizon_five.expansion.clock import FIRST, SYMBOLS, Block, Clock, grid
 from horizon_five.expansion.ledger import coverage, learning_rows, record_evaluation
-from horizon_five.expansion.matrix import build_matrix
+from horizon_five.expansion.matrix import build_matrix, verified_rows
 from horizon_five.expansion.panel import Panel
 from horizon_five.expansion.selection_plan import (
     MENU,
@@ -134,8 +134,8 @@ def forecast_menu(panel: Panel, matrix: pd.DataFrame, train: Block, future: Bloc
     ):
         raise ValueError("Invalid chronology or feature matrix")
     labels = _targets(panel, train)
-    training = matrix.loc[labels.index]
-    prediction = matrix.loc[future.start : future.stop - 1]
+    training = verified_rows(panel, matrix, labels.index)
+    prediction = verified_rows(panel, matrix, grid(future.start, future.stop))
     result = pd.DataFrame(index=prediction.index)
     for candidate in MENU:
         result[candidate.name] = _predict(candidate, train.stop, training, labels, prediction)

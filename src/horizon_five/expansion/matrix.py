@@ -75,14 +75,7 @@ def _compute_batch(
     return result
 
 
-def build_matrix(panel: Panel, *, batch_size: int = 2048) -> FeatureBatch:
-    """Build once per prepared scenario. Keep all decisions in the separate audit.
-
-    Reuse the raw matrix within this path only. Eligibility is known at the
-    decision cutoff. Outcome availability and fold membership play no role.
-    """
-    if type(batch_size) is not int or batch_size < 1:
-        raise ValueError("Require a positive integer batch size")
+def _audit(panel: Panel) -> pd.Series:
     size = panel.clock.size
     audit = panel.eligibility.copy()
     allowed = ("READY", "HISTORY_UNAVAILABLE", "ZERO_VOLUME", "MARKET_UNAVAILABLE", *HOLDS)
@@ -93,7 +86,13 @@ def build_matrix(panel: Panel, *, batch_size: int = 2048) -> FeatureBatch:
         or not audit.isin(allowed).all()
     ):
         raise ValueError("Misaligned synthetic panel or invalid eligibility")
-    ready = np.flatnonzero(audit.eq("READY").to_numpy(dtype=bool))
+    return audit
+
+
+def _materialize(
+    panel: Panel, audit: pd.Series, ready: np.ndarray, batch_size: int
+) -> pd.DataFrame:
+    """Use the original grid offsets even when only a subset of rows is requested."""
     output = np.empty((len(ready), len(FEATURES)), dtype=np.float64)
     stocks = [_windows(panel.bars[name]) for name in ("close", "high", "low", "volume")]
     benchmark = panel.benchmark.to_numpy(dtype=np.float64, na_value=np.nan)
@@ -116,4 +115,39 @@ def build_matrix(panel: Panel, *, batch_size: int = 2048) -> FeatureBatch:
         lookback=WINDOW,
         seed=panel.seed,
     )
-    return FeatureBatch(x, audit)
+    return x
+
+
+def build_matrix(panel: Panel, *, batch_size: int = 2048) -> FeatureBatch:
+    """Build once per prepared scenario. Keep all decisions in the separate audit.
+
+    Reuse the raw matrix within this path only. Eligibility is known at the
+    decision cutoff. Outcome availability and fold membership play no role.
+    """
+    if type(batch_size) is not int or batch_size < 1:
+        raise ValueError("Require a positive integer batch size")
+    audit = _audit(panel)
+    ready = np.flatnonzero(audit.eq("READY").to_numpy(dtype=bool))
+    return FeatureBatch(_materialize(panel, audit, ready, batch_size), audit)
+
+
+def feature_rows(panel: Panel, keys: pd.MultiIndex) -> pd.DataFrame:
+    """Rebuild just the consumed windows from the same prepared panel as the labels."""
+    audit = _audit(panel)
+    offsets = audit.index.get_indexer(keys)
+    if (offsets < 0).any() or not audit.iloc[offsets].eq("READY").all():
+        raise ValueError("Missing or ineligible feature keys")
+    return _materialize(panel, audit, offsets, 2048)
+
+
+def verified_rows(panel: Panel, cached: pd.DataFrame, keys: pd.MultiIndex) -> pd.DataFrame:
+    """Reject a stale scenario or shifted feature even when the metadata matches."""
+    current = feature_rows(panel, keys)
+    if (
+        not cached.index.is_unique
+        or cached.index.names != keys.names
+        or any(cached.attrs.get(k) != v for k, v in current.attrs.items())
+        or not cached.reindex(keys).equals(current)
+    ):
+        raise ValueError("Feature matrix disagrees with the supplied panel")
+    return current

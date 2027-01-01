@@ -26,6 +26,8 @@ Run these commands from the project root in a fresh Python 3.13 environment. If 
 
 ## Research history
 
+**Phase 18A · Research integrity audit.** The training code now rejects mismatched synthetic features even when seeds and dates agree. All 2,256,000 fixed logistic forecasts across three development studies matched their reconstructed probabilities. Run `python examples/audit_reference.py` for a temporary rehearsal. [Findings, evidence and limitations](docs/research-audit.md)
+
 **Phase 16H · Can the pilot support NSE forecasts?** The three-stock pilot spans at most 58 signal dates per stock. Daily units, action coverage, historical identifiers and when observations became available remain unresolved. The public demo will use synthetic results. Run `python examples/check_market_review.py` for the offline exercise. [Source review, request check and private comparison](docs/market-review.md)
 
 **Phase 16G.2 · Keep the raw probabilities.** Across 20 weak synthetic paths the sigmoid policy changed average log loss by +0.001507 versus the original logistic model. The registered 95% interval [−0.000199, +0.003372] includes zero. Historical frequency had the lowest mean loss in both the null and weak cases. We retain the raw scores for development and make no claim that they are calibrated for NSE equities. [Results](docs/recalibration-results.md) · [Interpretation and replay](docs/recalibration-run.md)

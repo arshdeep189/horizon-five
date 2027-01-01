@@ -42,7 +42,7 @@ def inputs():
 
 @pytest.fixture(scope="module")
 def rehearsal(tmp_path_factory):
-    root = tmp_path_factory.mktemp("paired") / "run"
+    root = tmp_path_factory.mktemp("paired") / "paired-v1"
     recorded = []
     original = trial.fit_models
 
@@ -124,11 +124,17 @@ def test_train_only_and_feature_separation(inputs):
     pd.testing.assert_frame_equal(fitted.predict(x, c), changed.predict(x, c), check_exact=True)
 
 
-def test_fallback_for_missing_group(inputs):
-    panel, x, c = inputs
-    constant = x.copy()
-    constant["log_return_5"] = 0.0
-    fit = trial.fit_models(panel, TRAIN, constant, c)
+def test_fallback_for_missing_group():
+    # Flat histories give no positive momentum. Later endpoints still give both classes.
+    clock = Clock(112)
+    market = generate_market(clock.size, seed=42, universe=UNIVERSE)
+    prices = ["open", "high", "low", "close"]
+    market.bars.loc[:, prices] = 100.0
+    market.bars.loc[clock.dates[85] :, prices] = 101.0
+    panel = prepare_panel(clock, market)
+    x = build_matrix(panel).values
+    assert x.loc[:84, "log_return_5"].eq(0).all()
+    fit = trial.fit_models(panel, TRAIN, x, count_feature(panel))
     assert fit.momentum[True] == fit.frequency
 
 
@@ -324,3 +330,29 @@ def test_paired_report_table_writer(scores, tmp_path):
     assert len(pd.read_csv(tmp_path / "slices.csv")) == 248
     with pytest.raises(FileExistsError):
         DEMO["write_tables"](tmp_path, fake, "fixture", {})
+
+
+def test_reference_check_recomputes_inputs_labels_and_forecasts(rehearsal):
+    tools = runpy.run_path(str(ROOT / "examples" / "audit_reference.py"))
+    root, receipt, _ = rehearsal
+    market = paired_markets(42)["weak"]
+    x = build_matrix(prepare_panel(archive.CLOCK, market)).values
+    raw = tools["checked"](root / "manifest.json", receipt)
+    with pytest.raises(ValueError, match="Receipt mismatch"):
+        tools["checked"](root / "manifest.json", "bad")
+    pred, obs, column = tools["tables"](root, json.loads(raw), 42, "weak", 1)
+    assert column == "logistic"
+    verify = tools["verify_block"]
+    assert verify(market, x, 1, pred, obs, "logistic") <= 1e-10
+    bad = obs.copy()
+    bad.at[obs.index[0], "target"] = 1 - obs.target.iloc[0]
+    with pytest.raises(ValueError, match="fifth closes"):
+        verify(market, x, 1, pred, bad, "logistic")
+    for defect, message in (
+        (pred.iloc[::-1], "keys"),
+        (pred.assign(frequency=0.0), "Frequency"),
+        (pred.assign(high_volume_count_5=0), "volume counts"),
+        (pred.assign(logistic=0.5), "logistic reference"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            verify(market, x, 1, defect, obs, "logistic")
