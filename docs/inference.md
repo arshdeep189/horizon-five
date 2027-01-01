@@ -1,6 +1,6 @@
 # Replay a five-session forecast
 
-Phase 15 checks whether a saved pipeline can reproduce the development experiment using only information available at the signal time. The two securities are fictional. This is a retrospective simulation using the [Phase 14 choice](synthetic-lock.json). The fresh synthetic evaluation remains unopened. Real data, live trading and P4 final research remain outside this workflow.
+Phase 15 checks whether a saved pipeline can reproduce the development experiment using only information available at the signal time. The two securities are fictional. This is a retrospective simulation using the [Phase 14 choice](synthetic-lock.json). The completed [locked synthetic evaluation](research.md) has its own results. This export contains development forecasts only. Real data, live trading and P4 final research remain outside this workflow.
 
 ## Run it offline
 

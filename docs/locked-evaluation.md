@@ -1,6 +1,6 @@
 # Phase 16 · Locked synthetic evaluation
 
-**The rehearsal is repeatable. The reserved experiment has one attempt.** Both use fictional stocks. No command here reads a provider, opens the 2024–2025 real-market test, issues a prospective prediction or creates a trading export.
+**Status · Completed.** The one reserved attempt has been used. Read the [published results](research.md) or run the development rehearsal below. Both use fictional stocks. The proposed 2024–2025 real-market test stays sealed.
 
 ## Start with the rehearsal
 
@@ -15,17 +15,15 @@ The command without arguments also rehearses. It checks the frozen files, uses d
 
 The development fixture should produce 110 fitting examples, 210 forecasts and 200 scored outcomes across 100 dates. Its longer time span differs from the four short development folds. The rehearsal reuses known data and cannot serve as independent evidence. A successful software check says nothing about which forecast won.
 
-## Before the single attempt
+## How the single attempt was protected
 
-1. Review the [frozen plan](synthetic-lock.json) and [selection record](uncertainty.md). Use one designated checkout. Record the Git revision and check the rehearsal, tests and CI before consuming the reservation.
-2. Confirm that no one has already used the reservation in another checkout. Keep the original `runs/phase16` folder if it exists. Use the read-only report command below for an existing result.
-3. Allow the process to finish. Ensure the local disk supports the same immutable writes used by earlier phases. The experiment uses the same configuration regardless of what happened in rehearsal.
+The [frozen plan](synthetic-lock.json) and [selection record](uncertainty.md) preceded the run. The controller checked the plan, claimed a fixed directory before market generation and permitted one attempt. An interrupted run would also have consumed the attempt. The [published summary](research-locked.json) records the protocol and receipt IDs.
 
-Only when ready to consume the reserved simulation, run `python examples/check_final.py --open-once` once. The fixed directory is claimed before market generation. Preflight checks of the plan and environment happen before the claim. After a claim, even an interrupted or failed attempt counts. A second invocation cannot replace a previous attempt in that checkout.
-
-**This is a local guard.** A fresh clone, a deleted folder or a changed program could bypass it. The seed is visible in the protocol. Treat the single-use rule as a research commitment. Keep an independent copy of the receipt ID and back up the entire local result. Do not delete the folder, switch seeds, adjust thresholds or retry to obtain a different outcome.
+The local directory guard cannot enforce this rule across fresh clones. Preserve the original `runs/phase16` folder and its receipt. Do not regenerate the simulation, change the threshold or replace the seed after inspecting the result. Any new research question needs a new protocol and fresh evidence.
 
 ## Inspect an existing run
+
+Only the checkout holding the original local receipt can run these read-only checks. For a fresh clone, use [the public summary and development checks](reproduce.md#read-the-locked-result).
 
 ```powershell
 python examples/check_final.py --report
